@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geospatial Redlining — Esther Aduamah</title>
+  <title>Bridging the Digital &amp; Cardiovascular Divide in Massachusetts — Esther Aduamah</title>
   <link rel="icon" type="image/jpeg" href="funphoto.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +13,12 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body class="case-page-body">
   <!-- Top Reading Progress Bar -->
@@ -27,64 +33,73 @@
     </div>
     <div class="case-nav-center">
       <a href="index.html" class="case-mini-masthead">Esther Aduamah</a>
-      <span class="case-desk-tag">Geospatial Health Equity</span>
+      <span class="case-desk-tag">Computational Health Equity</span>
     </div>
     <div class="case-nav-right">
       <a href="#" target="_blank" rel="noreferrer" class="text-nav-link">CV (PDF)</a>
       <a href="blog.html" class="text-nav-link">Blog</a>
       <a href="hobbies.html" class="text-nav-link">Hobbies</a>
       <span class="social-icon-group">
-            <a
-              href="https://www.linkedin.com/in/esther-aduamah"
-              target="_blank"
-              rel="noreferrer"
-              class="icon-link-btn"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-              </svg>
-            </a>
-            <a
-              href="https://github.com/eaduamah"
-              target="_blank"
-              rel="noreferrer"
-              class="icon-link-btn"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
-              </svg>
-            </a>
-            <button
-              type="button"
-              class="icon-link-btn"
-              onclick="copyEmail(this)"
-              aria-label="Copy email estheraduamah1@gmail.com"
-              title="Copy estheraduamah1@gmail.com"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-              <span class="copy-tooltip">Copied estheraduamah1@gmail.com!</span>
-            </button>
-          </span>
+        <a
+          href="https://www.linkedin.com/in/esther-aduamah"
+          target="_blank"
+          rel="noreferrer"
+          class="icon-link-btn"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+          </svg>
+        </a>
+        <a
+          href="https://github.com/estheraduamah"
+          target="_blank"
+          rel="noreferrer"
+          class="icon-link-btn"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="icon-link-btn"
+          onclick="copyEmail(this)"
+          aria-label="Copy email estheraduamah1@gmail.com"
+          title="Copy estheraduamah1@gmail.com"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span class="copy-tooltip">Copied estheraduamah1@gmail.com!</span>
+        </button>
+      </span>
     </div>
   </nav>
 
-  <!-- Gradient Hero Banner -->
-  <header class="case-hero" style="--hero-start: #7a4938; --hero-mid: #c99b8b;">
-    <a href="holo-kitchen.html" class="case-arrow prev" aria-label="Previous project: Holo-Kitchen">&larr;</a>
-    <a href="em-creations.html" class="case-arrow next" aria-label="Next project: E&amp;M Creations">&rarr;</a>
+  <!-- Gradient Hero Banner featuring fig05_bivariate_targeting_map.png -->
+  <header class="case-hero" style="--hero-start: #2e5d6b; --hero-mid: #8cb3bf;">
+    <a href="should-i-use-this.html" class="case-arrow prev" aria-label="Previous project: “Should I Use This or My Mind?”">&larr;</a>
+    <a href="justice-chamber.html" class="case-arrow next" aria-label="Next project: Justice Chamber">&rarr;</a>
 
     <div class="case-hero-stage">
-      <img class="case-hero-cutout" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80" alt="Geospatial Redlining" />
+      <img
+        class="case-hero-cutout"
+        src="images/digi.png"
+        alt="Bivariate choropleth map of Massachusetts showing overlap of digital exclusion and hypertension medication burden"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig05_bivariate_targeting_map.png';}"
+      />
       <div class="case-hero-typography">
-        <h1 class="case-hero-title"><span class="stagger-right">Geospatial</span><span class="stagger-left">Redlining</span></h1>
-        <p class="case-hero-subtitle">SPATIAL EPIDEMIOLOGY &middot; HISTORICAL HOLC MAPPING &middot; GIS</p>
+        <h1 class="case-hero-title">
+          <span class="stagger-right">Bridging the Digital &amp;</span>
+          <span class="stagger-left">Cardiovascular Divide</span>
+          <span class="stagger-right">in Massachusetts</span>
+        </h1>
+        <p class="case-hero-subtitle">GEOPANDAS &amp; PCA &middot; COUNTY-CLUSTERED OLS &middot; PARTICIPATORY PHARMACY WORKFLOW DESIGN</p>
       </div>
     </div>
   </header>
@@ -94,25 +109,40 @@
     <div class="case-overview-grid">
       <div class="case-meta-table">
         <div class="case-meta-label">YEAR</div>
-        <div class="case-meta-value">2025–2026</div>
+        <div class="case-meta-value">2026</div>
 
-        <div class="case-meta-label">ROLE</div>
-        <div class="case-meta-value"><ul><li>Geospatial Data Analyst</li><li>GIS Overlay Pipeline</li><li>Health Equity Synthesis</li></ul></div>
+        <div class="case-meta-label">MY CONTRIBUTION</div>
+        <div class="case-meta-value">Computational Health Researcher &amp; Health Systems Designer</div>
 
         <div class="case-meta-label">TEAM</div>
-        <div class="case-meta-value"><div>Group</div><ul><li>Collaborator 1</li><li>Collaborator 2</li></ul></div>
+        <div class="case-meta-value">Esther Aduamah (Solo Project)</div>
 
-        <div class="case-meta-label">LAB / CONTEXT</div>
-        <div class="case-meta-value"><ul><li>Environmental Justice &amp; Spatial Epidemiology</li><li>Olin College of Engineering</li></ul></div>
+        <div class="case-meta-label">INSTITUTION</div>
+        <div class="case-meta-value">Independent Research, Olin College of Engineering</div>
 
         <div class="case-meta-label">OUTCOME</div>
-        <div class="case-meta-value"><ul><li>Multi-layer spatial choropleths &amp; statistical disparity analysis</li></ul></div>
+        <div class="case-meta-value">
+          <ul>
+            <li>Statewide Targeting Pipeline ($n = 1,591$ Tracts)</li>
+            <li>The Pharmacy Bridge Outreach Design</li>
+            <li>Policy Brief &amp; Interactive Zine</li>
+          </ul>
+        </div>
+
+        <div class="case-meta-label">LINKS</div>
+        <div class="case-meta-value">
+          <ul>
+            <li><a href="https://github.com/estheraduamah/mass-medication-adherence" target="_blank" rel="noreferrer">GitHub Repository (mass-medication-adherence)</a></li>
+            <li><a href="#" target="_blank" rel="noreferrer">Final Report &amp; Slide Deck (PDF)</a></li>
+            <li><a href="#" target="_blank" rel="noreferrer">The Pharmacy Bridge Zine</a></li>
+          </ul>
+        </div>
       </div>
 
       <div class="case-narrative">
-        <p>Geospatial Redlining investigates how 1930s Home Owners' Loan Corporation (HOLC) neighborhood appraisal grades persist as measurable spatial determinants of urban heat, green-space scarcity, air pollution, and healthcare facility access today.</p>
-        <p>Using geospatial polygon overlays and census-tract public health indicators, this project quantifies how historical redlining boundaries continue to shape environmental exposure and chronic disease disparities nearly a century after discriminatory lending maps were drawn.</p>
-        <p>The resulting maps and statistical comparisons translate complex spatial joins into clear, place-based evidence for equitable urban health policy.</p>
+        <p>Integrating spatial broadband surveillance and public health data to target offline hypertension outreach in Massachusetts.</p>
+        <p>Modern hypertension care increasingly depends on patient portals, smartphone refill applications, SMS reminders, and telehealth, yet nearly half of chronic-disease patients struggle to sustain long-term medication adherence. When healthcare delivery assumes universal home broadband and device access, residents in digitally underserved neighborhoods risk falling behind on daily blood pressure therapies.</p>
+        <p>I designed and implemented a two-phase computational and health-systems design project in Python using GeoPandas, Principal Component Analysis (PCA), county-clustered ordinary least squares (OLS) regression, spatial bivariate targeting, and participatory pharmacy workflow design. In Phase 1, I integrated four public surveillance and infrastructure datasets across 1,591 Massachusetts census tracts to quantify neighborhood-level digital exclusion and pinpoint high-priority communities. In Phase 2, I translated those spatial findings into The Pharmacy Bridge, an offline-first, phone- and in-person community pharmacy outreach model engineered to support medication adherence without requiring patient Wi-Fi or smartphones.</p>
       </div>
     </div>
 
@@ -120,41 +150,90 @@
       <section id="chapter-01" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">01 /</span>
-          <h3 class="chapter-heading">Spatial Joins Across Historical HOLC &amp; Census Geometries</h3>
+          <h3 class="chapter-heading">Connecting Digital Redlining and Cardiovascular Care</h3>
         </div>
         <div class="chapter-body">
-          <p>Because 1930s HOLC polygons do not align neatly with modern census tracts, we implemented area-weighted spatial interpolation to align historical grade classifications (A through D) with contemporary environmental and health datasets.</p>
+          <p>Across chronic cardiovascular conditions, roughly 50% of patients do not take prescribed medications consistently over the long term, driving preventable hospitalizations and approximately \$290 billion in annual U.S. healthcare costs. While telehealth and portal-based interventions can improve blood pressure control in connected households, unequal broadband and computer ownership (often termed digital redlining) creates structural barriers when digital tools become the default gateway to care. Rather than designing another patient-facing mobile application, I asked where Massachusetts neighborhoods experience the sharpest overlap of digital exclusion and antihypertensive medication burden, and how local pharmacy workflows can be redesigned around equity by design.</p>
         </div>
       </section>
+
       <section id="chapter-02" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">02 /</span>
-          <h3 class="chapter-heading">Quantifying Cumulative Environmental &amp; Clinical Burdens</h3>
+          <h3 class="chapter-heading">Building a Multi-Source Spatial Targeting Pipeline</h3>
         </div>
         <div class="chapter-body">
-          <p>Across formerly D-graded tracts, overlays revealed compounding disparities in tree canopy coverage, particulate exposure, and transit distance to primary care—demonstrating how historical redlining boundaries continue to shape environmental exposure.</p>
+          <p>To map neighborhood-level vulnerability statewide, I built a reproducible 13-notebook Python pipeline merging four public datasets on 11-digit U.S. Census tract FIPS codes: 2024 American Community Survey (ACS) 5-Year estimates (household device ownership, broadband subscriptions, poverty, educational attainment, unemployment, renter share, and median age), FCC Broadband Data Collection availability (&lt;100/20 Mbps unserved locations), CDC PLACES antihypertensive medication prevalence (BPMED), and 1,141 geocoded pharmacies from the NPPES registry. Using Principal Component Analysis across 1,591 complete tracts, I constructed a standardized Digital Exclusion Index and evaluated its independent association with blood pressure medication burden using county-clustered ordinary least squares (OLS) regression models.</p>
+
+          <figure class="case-figure wide" style="margin-top: 18px;">
+            <img
+              src="images/fig01_ma_digital_exclusion_map.png"
+              alt="Massachusetts census-tract map of the PCA Digital Exclusion Index across 1,591 tracts"
+              loading="lazy"
+              onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig01_ma_digital_exclusion_map.png';}"
+            />
+            <figcaption>Statewide PCA Digital Exclusion Index across 1,591 Massachusetts census tracts prior to overlaying CDC PLACES cardiovascular surveillance data.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="chapter-03" class="case-chapter">
+        <div class="chapter-heading-col">
+          <span class="chapter-num">03 /</span>
+          <h3 class="chapter-heading">Uncovering Age Confounding and Priority Pharmacy Clusters</h3>
+        </div>
+        <div class="chapter-body">
+          <p>In unadjusted decile comparisons, digital exclusion explained less than 1% of raw variance in blood pressure medication prevalence ($R^2 = 0.007$). Older suburban tracts exhibited higher baseline medication use (+0.51 percentage points per year of median age, $p &lt; 0.001$), whereas the most digitally excluded urban tracts had substantially younger populations. Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold to $R^2 = 0.573$, revealing that each +1 SD increase in digital exclusion is independently associated with +1.10 percentage points higher blood pressure medication prevalence (95% CI: +0.48 to +1.73, $p = 0.001$), an effect that remained positive and statistically robust even when comparing tracts within the same county (Model 3 $R^2 = 0.592$).</p>
+          <p>To translate these statistical findings into actionable locations, I applied a dual-threshold ranking (scoring at or above the 75th percentile statewide on both digital exclusion and medication burden). This identified Top-10 Priority Tracts clustered across Essex, Plymouth, Bristol, Suffolk, and Hampden counties. Spatial overlays with the NPPES registry confirmed that active brick-and-mortar pharmacies already operate inside these neighborhoods, demonstrating that they are not empty pharmacy deserts.</p>
+
+          <div class="case-gallery" style="margin-top: 18px;">
+            <figure class="case-figure">
+              <img
+                src="images/fig03_age_confounding.png"
+                alt="Scatter and subgroup analysis illustrating age confounding between suburban and urban Massachusetts tracts"
+                loading="lazy"
+                onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig03_age_confounding.png';}"
+              />
+              <figcaption>Age confounding diagnosis: older suburban tracts show higher baseline medication prevalence, masking digital exclusion effects until age is controlled.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <img
+                src="images/fig04_model_comparison.png"
+                alt="Comparison of Model 1, Model 2, and Model 3 county-clustered OLS regression R-squared and coefficients"
+                loading="lazy"
+                onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig04_model_comparison.png';}"
+              />
+              <figcaption>Regression model comparison showing the 80x jump in explanatory power from unadjusted Model 1 ($R^2 = 0.007$) to covariate-adjusted Model 2 ($R^2 = 0.573$) and county fixed-effects Model 3 ($R^2 = 0.592$).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter-04" class="case-chapter">
+        <div class="chapter-heading-col">
+          <span class="chapter-num">04 /</span>
+          <h3 class="chapter-heading">Translating Spatial Insights Into The Pharmacy Bridge</h3>
+        </div>
+        <div class="chapter-body">
+          <p>Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline. Back-office dispensing software flags refill gaps (Proportion of Days Covered &lt; 0.80) to trigger multilingual phone and landline calls, 90-day medication synchronization, blister-pack calendars, and Community Health Worker (CHW) blood pressure and physical activity counseling, requiring zero patient Wi-Fi or portal logins. While Phase 1 relies on ecological tract-level surveillance data rather than longitudinal claims, the Phase 2 pilot framework establishes a measurable, community-co-designed blueprint for evaluating 6-month refill adherence against matched control tracts.</p>
+
+          <figure class="case-figure wide" style="margin-top: 18px;">
+            <img
+              src="images/pharmacy_bridge_zine.png"
+              alt="The Pharmacy Bridge Zine cover and 3-step offline community pharmacy workflow"
+              loading="lazy"
+              onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig05_bivariate_targeting_map.png';}"
+            />
+            <figcaption>The Pharmacy Bridge Zine and 3-step offline outreach model: Back-Office Dispensing Flag &rarr; Pharmacist and CHW Phone Outreach &rarr; 90-Day Med-Sync and Blister Packs.</figcaption>
+          </figure>
         </div>
       </section>
     </div>
 
-    <div class="case-gallery-divider">
-      <h3 class="case-gallery-header">Visual Documentation &amp; Artifacts</h3>
-    </div>
-    <div class="case-gallery">
-      <figure class="case-figure wide">
-        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1100&q=80" alt="Placeholder visual — swap with HOLC redlining polygon overlay map." loading="lazy" />
-        <figcaption>Placeholder visual — swap with HOLC redlining polygon overlay map.</figcaption>
-      </figure>
-      <figure class="case-figure">
-        <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=750&q=80" alt="Placeholder visual — swap with census-tract environmental & health disparity plots." loading="lazy" />
-        <figcaption>Placeholder visual — swap with census-tract environmental & health disparity plots.</figcaption>
-      </figure>
-    </div>
-
     <footer class="case-more-footer">
-      <a href="holo-kitchen.html" class="case-more-btn">&larr; Holo-Kitchen</a>
+      <a href="should-i-use-this.html" class="case-more-btn">&larr; “Should I Use This or My Mind?”</a>
       <a href="index.html" class="case-more-btn">Front Page</a>
-      <a href="em-creations.html" class="case-more-btn">E&amp;M Creations &rarr;</a>
+      <a href="justice-chamber.html" class="case-more-btn">Justice Chamber &rarr;</a>
     </footer>
   </article>
 

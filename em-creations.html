@@ -3,116 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E&M Creations — Esther Aduamah</title>
+  <title>E&amp;M Creations (Monster Washer) — Esther Aduamah</title>
   <link rel="icon" type="image/jpeg" href="funphoto.jpg" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="case-page-body">
-  <!-- Top Reading Progress Bar -->
   <div class="case-progress-track" aria-hidden="true">
     <div id="case-progress-fill" class="case-progress-fill"></div>
   </div>
 
-  <!-- Sticky Newspaper Masthead Bar -->
   <nav class="case-newspaper-header" aria-label="Case Study Navigation">
-    <div class="case-nav-left">
-      <a href="index.html">&larr; Front Page</a>
-    </div>
+    <div class="case-nav-left"><a href="index.html">&larr; Front Page</a></div>
     <div class="case-nav-center">
       <a href="index.html" class="case-mini-masthead">Esther Aduamah</a>
-      <span class="case-desk-tag">Design &amp; Creative Venture</span>
+      <span class="case-desk-tag">Childcare Product Design</span>
     </div>
     <div class="case-nav-right">
-      <a href="#" target="_blank" rel="noreferrer" class="text-nav-link">CV (PDF)</a>
+      <a href="cv.pdf" target="_blank" rel="noreferrer" class="text-nav-link">CV (PDF)</a>
       <a href="blog.html" class="text-nav-link">Blog</a>
       <a href="hobbies.html" class="text-nav-link">Hobbies</a>
       <span class="social-icon-group">
-            <a
-              href="https://www.linkedin.com/in/esther-aduamah"
-              target="_blank"
-              rel="noreferrer"
-              class="icon-link-btn"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-              </svg>
-            </a>
-            <a
-              href="https://github.com/eaduamah"
-              target="_blank"
-              rel="noreferrer"
-              class="icon-link-btn"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
-              </svg>
-            </a>
-            <button
-              type="button"
-              class="icon-link-btn"
-              onclick="copyEmail(this)"
-              aria-label="Copy email estheraduamah1@gmail.com"
-              title="Copy estheraduamah1@gmail.com"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-              <span class="copy-tooltip">Copied estheraduamah1@gmail.com!</span>
-            </button>
-          </span>
+        <a href="https://www.linkedin.com/in/esther-aduamah" target="_blank" rel="noreferrer" class="icon-link-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+        </a>
+        <a href="https://github.com/estheraduamah" target="_blank" rel="noreferrer" class="icon-link-btn" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+        </a>
+        <button type="button" class="icon-link-btn" onclick="copyEmail(this)" aria-label="Copy email estheraduamah1@gmail.com" title="Copy estheraduamah1@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="copy-tooltip">Copied estheraduamah1@gmail.com!</span>
+        </button>
+      </span>
     </div>
   </nav>
 
-  <!-- Gradient Hero Banner -->
   <header class="case-hero" style="--hero-start: #6c5285; --hero-mid: #b6a2c9;">
-    <a href="geospatial-redlining.html" class="case-arrow prev" aria-label="Previous project: Geospatial Redlining">&larr;</a>
-    <a href="radiomics-spatial.html" class="case-arrow next" aria-label="Next project: Radiomics &amp; Spatial Transcriptomics in Breast Cancer">&rarr;</a>
+    <a href="holo-kitchen.html" class="case-arrow prev" aria-label="Previous project: Holo-Kitchen">&larr;</a>
+    <a href="radiomics-spatial.html" class="case-arrow next" aria-label="Next project: Integrating Clinical Radiomics &amp; Spatial Transcriptomics">&rarr;</a>
 
     <div class="case-hero-stage">
-      <img class="case-hero-cutout" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80" alt="E&M Creations" />
+      <img class="case-hero-cutout" src="images/monsterlogo.png" alt="Monster Washer prototype concept" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='monster-washer-hero.png';}" />
       <div class="case-hero-typography">
         <h1 class="case-hero-title"><span class="stagger-left">E&amp;M</span><span class="stagger-right">Creations</span></h1>
-        <p class="case-hero-subtitle">CREATIVE ENGINEERING &middot; CUSTOM FABRICATION &middot; ENTREPRENEURSHIP</p>
+        <p class="case-hero-subtitle">MONSTER WASHER &middot; CHILDCARE PRODUCT DESIGN &middot; TVC CAPSTONE</p>
       </div>
     </div>
   </header>
 
-  <!-- Newspaper Broadsheet Content -->
   <article class="case-content-wrap">
     <div class="case-overview-grid">
       <div class="case-meta-table">
         <div class="case-meta-label">YEAR</div>
-        <div class="case-meta-value">2024–Present</div>
+        <div class="case-meta-value">2025&ndash;2026 (ongoing)</div>
 
         <div class="case-meta-label">ROLE</div>
-        <div class="case-meta-value"><ul><li>Co-Founder</li><li>Product Design &amp; Fabrication</li><li>Client Commissions &amp; Branding</li></ul></div>
+        <div class="case-meta-value">
+          <ul>
+            <li>Co-Founder</li>
+            <li>User Researcher</li>
+            <li>Product Designer</li>
+            <li>Prototyper</li>
+          </ul>
+        </div>
+
+        <div class="case-meta-label">METHODS</div>
+        <div class="case-meta-value">
+          <ul>
+            <li>Semi-structured user interviews</li>
+            <li>Persona development</li>
+            <li>TAM/SAM market sizing</li>
+            <li>Competition analysis &amp; 2&times;2 positioning</li>
+            <li>Storyboard testing &amp; co-design</li>
+            <li>System design &amp; BOM</li>
+            <li>Assumption testing</li>
+          </ul>
+        </div>
 
         <div class="case-meta-label">TEAM</div>
-        <div class="case-meta-value"><div>Group</div><ul><li>Co-Founder (M)</li></ul></div>
+        <div class="case-meta-value">
+          <div>Two-person venture</div>
+          <ul>
+            <li>Esther Aduamah</li>
+            <li>Co-Founder</li>
+          </ul>
+          <div style="margin-top:0.5rem;">TVC Capstone &middot; Olin College</div>
+          <ul>
+            <li>Instructors: Scott Harris &amp; Abe Feldman</li>
+          </ul>
+        </div>
 
-        <div class="case-meta-label">LAB / CONTEXT</div>
-        <div class="case-meta-value"><ul><li>Independent Creative Venture</li><li>Design, Craft &amp; Small-Batch Production</li></ul></div>
+        <div class="case-meta-label">LINKS</div>
+        <div class="case-meta-value">
+          <ul>
+            <li><a href="https://canva.link/z7xlj8z7u9b9jxi" target="_blank" rel="noreferrer">Persona slides</a></li>
+            <li><a href="https://canva.link/2jv44ic0achxmk3" target="_blank" rel="noreferrer">2&times;2 competition chart</a></li>
+            <li><a href="#" target="_blank" rel="noreferrer">Prototype walkthrough video</a></li>
+          </ul>
+        </div>
 
-        <div class="case-meta-label">OUTCOME</div>
-        <div class="case-meta-value"><ul><li>Custom commissioned pieces, visual identity, and small-batch releases</li></ul></div>
+        <div class="case-meta-label">MY CONTRIBUTION</div>
+        <div class="case-meta-value">
+          Led user interviews and persona synthesis; built market sizing and competition analysis; designed the 2&times;2 positioning framework; contributed to system design and prototype iteration.
+        </div>
       </div>
 
       <div class="case-narrative">
-        <p>E&amp;M Creations is a collaborative design and fabrication venture built around bringing thoughtful, custom-crafted pieces from initial sketch to finished physical product.</p>
-        <p>Balancing aesthetic storytelling with hands-on prototyping, we iterate across material selection, digital design files, and small-batch production workflows tailored to individual clients and campus communities.</p>
-        <p>Running E&amp;M Creations sharpened how I approach end-to-end product ownership—from listening closely to what makes a piece personally meaningful to managing timelines, sourcing, and repeatable quality.</p>
+        <p>Childcare workers spend hours handwashing toys, time that could go to supervising and teaching. Monster Washer turns toy cleaning into a child-friendly activity that sanitizes toys thoroughly with minimal cleanup.</p>
+        <p>Across Olin's two-semester Tech Venture Capstone, our team interviewed childcare workers and Montessori educators, sized the market, analyzed competitors, and designed a modular system across three prototype pivots. As Co-Founder, I led user interviews and persona synthesis, built the market sizing and competition analysis, and contributed to system design and prototype iteration.</p>
+        <p>The current concept is Monster Washer, and the next milestone is building and testing the low-level MVP with childcare workers.</p>
       </div>
     </div>
 
@@ -120,19 +121,52 @@
       <section id="chapter-01" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">01 /</span>
-          <h3 class="chapter-heading">Concept to Physical Artifact</h3>
+          <h3 class="chapter-heading">The Problem: Toy Cleaning Is Invisible Labor</h3>
         </div>
         <div class="chapter-body">
-          <p>Every piece begins with a collaborative design brief—translating a client's story, palette, or occasion into vector layouts, material tests, and finished tangible work.</p>
+          <p>Toddlers put toys in their mouths constantly. Illness rates spike sharply in toddler rooms compared to infant rooms. And the workers managing it all, often one adult for six to thirteen children, have no custodial help: janitors clean floors and trash, not toys. State inspections watch for a day but rarely examine daily cleaning routines.</p>
+          <p>Interviews with Yuen, Rosemary, and Judas surfaced three consistent pain points: time lost to cleaning, frequent illness, and the mental load of deciding when to clean. Workers wanted automation, but not at the cost of the habit-building value kids get from participating. From these conversations, we synthesized two primary personas:</p>
+          <ul>
+            <li><strong>Busy Bethany (Small Private Daycare):</strong> Sole adult in a busy toddler room, balancing safety with rapid sanitation: <em>"Sometimes I'm putting the kid in the crib, and then I gotta clean super quick before they start crying."</em></li>
+            <li><strong>Education Elaine (Montessori Head Teacher):</strong> Treats toys as learning materials and frames sanitation as part of child development: <em>"Cleanliness was something we not only had to do ourselves, but also we had to teach children to do."</em></li>
+          </ul>
         </div>
       </section>
+
       <section id="chapter-02" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">02 /</span>
-          <h3 class="chapter-heading">Small-Batch Workflow &amp; Craft Quality</h3>
+          <h3 class="chapter-heading">Market, Competition, and Positioning</h3>
         </div>
         <div class="chapter-body">
-          <p>We developed repeatable jigging, finishing, and packaging standards so custom commissions maintain consistent craft detail across every batch.</p>
+          <p>TAM: 2.2 million US childcare workers. SAM: roughly 1 million buyers after adjusting for home-based vs. chain settings and 50% need. Competition: handwashing (cheap, time-consuming), dishwashers (~$700), washing machines (~$1,500), and Zono ozone cabinets (38-minute cycles). The first two categories are effective but expensive and remove child participation; ozone cabinets are slow.</p>
+          <p>Our 2&times;2 axes were staff-workload reduction on one side and child participation and learning value on the other. Positioning: <em>"At E&amp;M Creations, we give educators more time for what matters. By turning toy sanitation into an engaging, child-friendly routine, we help reduce the mental load and repetitive work of keeping toys clean and safe, while empowering children to participate in cleaning and develop healthy habits."</em></p>
+        </div>
+      </section>
+
+      <section id="chapter-03" class="case-chapter">
+        <div class="chapter-heading-col">
+          <span class="chapter-num">03 /</span>
+          <h3 class="chapter-heading">Three Prototype Pivots, All Learned in the Field</h3>
+        </div>
+        <div class="chapter-body">
+          <p>Every pivot happened because a prototype failed in a real classroom:</p>
+          <ul>
+            <li><strong>Handheld Toy Cleaner + Dryer:</strong> spray-and-vacuum device. Feedback: incomplete drying risked toddlers ingesting residual solution, and workers asked <em>"Why use this instead of a washing machine?"</em></li>
+            <li><strong>Wacky Wiper:</strong> child-facing gamified wiper with music and LED feedback. Testing: toddlers lost interest without richer sensory feedback and struggled with smaller, irregular objects.</li>
+            <li><strong>Monster Washer (current concept):</strong> a playful sanitizer that "eats" dirty toys and dispenses clean ones, turning cleaning into a classroom play loop. Co-design surfaced critical edge cases: preventing forceful ejection, keeping hands out of the mouth, ensuring kids see it as a tool rather than another toy, and signaling clearly whether a toy is clean or dirty.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="chapter-04" class="case-chapter">
+        <div class="chapter-heading-col">
+          <span class="chapter-num">04 /</span>
+          <h3 class="chapter-heading">System Design and Next Steps</h3>
+        </div>
+        <div class="chapter-body">
+          <p>Monster Washer modules: a tongue lever that releases water, a teeth vacuum with two rows of holes to suction air, a spring-loaded mouth gate, and a rim sensor that detects hands. BOM includes 3D-print filament, Arduino, servo motor, water tank, DC motors, silicone, compression springs, and a distance sensor.</p>
+          <p>Next milestones: build the low-level MVP, test with childcare workers, and validate safety edge cases we flagged during co-design. Open assumptions still being tested include whether workers actually prefer automation over habit-building, whether inspection pressure changes cleaning behavior, and whether janitors truly avoid toys.</p>
         </div>
       </section>
     </div>
@@ -141,20 +175,36 @@
       <h3 class="case-gallery-header">Visual Documentation &amp; Artifacts</h3>
     </div>
     <div class="case-gallery">
-      <figure class="case-figure wide">
-        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1100&q=80" alt="Placeholder visual — swap with E&M Creations showcase piece or studio flatlay." loading="lazy" />
-        <figcaption>Placeholder visual — swap with E&M Creations showcase piece or studio flatlay.</figcaption>
-      </figure>
       <figure class="case-figure">
-        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=750&q=80" alt="Placeholder visual — swap with behind-the-scenes fabrication & material prototypes." loading="lazy" />
-        <figcaption>Placeholder visual — swap with behind-the-scenes fabrication & material prototypes.</figcaption>
+        <img src="images/em-persona-slides.png" alt="Persona slides for Busy Bethany and Education Elaine" loading="lazy" />
+        <figcaption>Figure 1. Persona slides for Busy Bethany (solo home daycare) and Education Elaine (Montessori head teacher). Used to define champion and buyer. My role: synthesized interview data into both personas.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/em-2x2-competition.png" alt="2x2 positioning chart: staff workload reduction vs. child participation" loading="lazy" />
+        <figcaption>Figure 2. 2&times;2 competition chart. Axes: staff-workload reduction vs. child participation and learning value. Used to position Monster Washer against handwashing, dishwashers, washing machines, and ozone cabinets. My role: designed and built the framework.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/em-system-diagram.png" alt="Monster Washer system diagram and BOM" loading="lazy" />
+        <figcaption>Figure 3. Monster Washer system diagram and bill of materials. Tongue lever, teeth vacuum, spring-loaded mouth gate, and rim sensor. My role: contributed to system architecture and component selection.</figcaption>
+      </figure>
+
+      <figure class="case-figure wide">
+        <img src="images/em-prototype-sketch.png" alt="Monster Washer prototype sketch and safety features" loading="lazy" />
+        <figcaption>Figure 4. Prototype progression and safety features. Co-design surfaced edge cases around ejection force, hand safety, and clean/dirty signaling. My role: ran co-design sessions and translated findings into design constraints.</figcaption>
+      </figure>
+
+      <figure class="case-figure wide">
+        <img src="images/em-interview-summary.png" alt="User interview summary: Yuen, Rosemary, Judas" loading="lazy" />
+        <figcaption>Figure 5. User interview synthesis. Three pain points (time, illness, mental load) and the habit-building constraint that shaped every pivot. My role: led interviews and thematic synthesis.</figcaption>
       </figure>
     </div>
 
     <footer class="case-more-footer">
-      <a href="geospatial-redlining.html" class="case-more-btn">&larr; Geospatial Redlining</a>
+      <a href="holo-kitchen.html" class="case-more-btn">&larr; Holo-Kitchen</a>
       <a href="index.html" class="case-more-btn">Front Page</a>
-      <a href="radiomics-spatial.html" class="case-more-btn">Radiomics &amp; Spatial Transcriptomics in Breast Cancer &rarr;</a>
+      <a href="radiomics-spatial.html" class="case-more-btn">Integrating Clinical Radiomics &amp; Spatial Transcriptomics &rarr;</a>
     </footer>
   </article>
 

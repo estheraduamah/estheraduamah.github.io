@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategies to Improve Sleep within Highly Dense College Campus</title>
+    <style>
+        /* --- 1. RESET & VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #fdfbf7; 
+            --card-color: #eee8d5; 
+            --text-color: #333333;
+            --accent-color: #555555;
+            --border-subtle: rgba(85, 85, 85, 0.2);
+            --font-main: "Courier New", Courier, monospace;
+        }
+
+        /* --- 2. BODY LAYOUT --- */
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- 3. MAIN CARD CONTAINER --- */
+        .blog-card {
+            background-color: var(--card-color);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px; 
+            padding: 60px 80px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* --- 4. HEADER SECTION --- */
+        .post-icon {
+            font-size: 24px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .post-header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 50px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+            flex-wrap: wrap;
+            align-items: baseline;
+            color: var(--accent-color);
+        }
+
+        .post-title {
+            color: var(--text-color);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 5. CONTENT SECTION --- */
+        .post-content {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 60px;
+            max-width: 100%; 
+            text-align: left;
+        }
+
+        .section-heading {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-top: 45px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading:first-child {
+            margin-top: 0;
+        }
+
+        .subsection-heading {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 0.5px;
+            margin-top: 28px;
+            margin-bottom: 14px;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+        }
+
+        .story-divider {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* --- REFERENCES --- */
+        .references-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .references-list {
+            list-style: none;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: var(--text-color);
+        }
+
+        .references-list li {
+            margin-bottom: 16px;
+            padding-left: 2.5em;
+            text-indent: -2.5em;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .post-tags {
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        .post-tags a {
+            color: var(--text-color);
+            text-decoration: underline;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .post-tags a:hover {
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* --- 6. FOOTER / NAVIGATION --- */
+        .post-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 80px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #000;
+        }
+
+        .back-link {
+            color: inherit;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-3px);
+            color: #000;
+        }
+
+        /* --- 7. RESPONSIVE (MOBILE) --- */
+        @media (max-width: 768px) {
+            .blog-card {
+                padding: 30px 20px;
+            }
+
+            .header-meta {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .post-title {
+                font-size: 1.1rem;
+            }
+
+            .post-header {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="blog-card">
+        <!-- Top Icon / Back Link -->
+        <div class="post-icon">
+            <a href="./blog.html" class="back-link" title="Back to Blog">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Header -->
+        <header class="post-header">
+            <div class="header-meta">
+                <span class="post-date">Public Health Proposal</span>
+                <span>Campus Wellness &amp; Peer Mentorship</span>
+            </div>
+            <h1 class="post-title">Addressing College Sleep Deprivation Through Multi-Level Public Health Communication and Peer Mentorship</h1>
+        </header>
+
+        <!-- Main Body Text -->
+        <article class="post-content">
+            <h2 class="section-heading">1. Introduction</h2>
+            <p>College is often a transformative period marked by academic growth, social exploration, and the development of personal identity. For the first time, students are responsible for managing their own schedules, balancing academics, social life, work, and extracurriculars. In this balancing act, sleep is often sacrificed. Students may stay up late to study, socialize, or manage stress, unaware how much these decisions accumulate and affect their overall well-being.</p>
+
+            <p>Sleep deprivation among college students is a public health concern. The direct connection between sleep deprivation and an increase in depression, anxiety, impaired academic achievement, and the development of chronic diseases later in life (Williams, et al., 2024), there is significant cause for concern. Approximately 60% of college students report getting less than seven hours of sleep each night, and 78% report feeling tired or fatigued at least three days a week (Hershner &amp; Chervin, 2014). Most students are unaware of their actual capacity to perform academically and personally. Research shows that those who have experienced sleep loss consistently overestimated their ability to function cognitively and are unaware of how much impaired they are functioning (Pilcher &amp; Walters, 1997). The inability to differentiate the following displays a large hurdle to providing an actual solution to the problem (i.e. a means of awareness).</p>
+
+            <p>The existing culture on college campuses, accepts and at times glorifies, sleeping less for academic or social reasons. All-nighters serve as a representation of effort put forth, and students are often condemned for not doing so, as well as for expressing being tired or fatigued. Normalizing sleep deprivation prevents students from realizing the risk of the subsequent negative experience can cause the increased risk of depression, anxiety, chronic disease, decreased academic performance, etc. (Hershner &amp; Chervin, 2014; Williams, et al., 2024). Currently, more than 60% of college students also meet the criteria to be diagnosed with a mental health disorder; one of the key reasons for this statistic is the impact that inadequate sleep has on those diagnosed (American College Health Association, 2023).</p>
+
+            <p>The goal of this public health campaign is to influence both the behavior of the individual and the existing culture on the college campus. Rather than developing a campaign solely based on an informational platform, the campaign also includes a student-to-student mentorship component that will meet the college student where they are, understand the existing pressures the college student faces, and provide actionable support to create long-term structure around the issue of sleep. The following sections will describe the research that supports the plans for the campaign, details on how and where the campaign will be delivered, and the expected outcomes of such a campaign.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">2. Related Work</h2>
+
+            <h3 class="subsection-heading">2.1 Causes of Sleep Loss</h3>
+            <p>College students face multiple barriers to healthy sleep, including economic pressures, academic workload, and social demands. First-generation and low-income students often work long hours while managing school, which shortens sleep and delays bedtimes (Jenkins et al., 2013). Housing instability and food insecurity further disrupt sleep quality and contribute to stress and poorer mental health (Moussa-Chamari et al., 2024). Academic demands, especially in high-intensity programs, reduce sleep consistency, and evening social activities or high perceived stress exacerbate the problem (Soon et al., 2025). Stress and sleep influence each other bidirectionally: academic stress disrupts sleep, while sleep deprivation impairs attention, memory, and emotional regulation, increasing stress and reducing academic performance (Moussa-Chamari et al., 2024; Pilcher &amp; Walters, 1997). Interventions that combine sleep guidance with support for time management and stress reduction are most effective, highlighting the need to address work, social pressures, and academic demands together to improve student sleep outcomes (Hershner &amp; Chervin, 2014).</p>
+
+            <p>The COVID-19 pandemic acted as a significant stressor for college students, introducing challenges such as housing instability, financial insecurity, and social disruption that negatively impacted well-being and sleep. About 71% of students reported increased stress and anxiety during the pandemic, reflecting its widespread effects (Williams et al., 2024). These disruptions were linked to poorer sleep outcomes, including decreased sleep quality, increased insomnia, and greater sleep dissatisfaction (Williams et al., 2024).</p>
+
+            <p>Research shows that COVID-related stress, particularly housing instability, led to worse sleep, which in turn was associated with higher levels of anxiety, depression, and poorer physical health over time (Williams et al., 2024). Additionally, financial and food insecurity contributed to reduced sleep duration and increased sleep disturbances (Williams et al., 2024). Overall, these findings highlight that COVID-19 disrupted both daily life and mental health, with sleep serving as a key link between stress and health outcomes (Williams et al., 2024).</p>
+
+            <p>Poor quality of sleep among college students is greatly affected by social and financial stressors. The size and structure of a student’s social network greatly influences a student’s sleep behavior. Students who belong to larger social networks typically sleep less and have more difficulty sleeping. In addition, students who are exposed to peers who sleep very little will also sleep less. For example, if a student has a contact that usually sleeps six hours per night, he or she will likely sleep about 19 minutes less than a comparable student with contacts that usually sleep nine hours. Academic and social pressures are perceived by students as barriers to sleep. Many students trade studying or spending time with friends for time lost sleeping; however, students often fail to recognize the toll this takes on their abilities to think and feel. Students who experience unstable housing and/or financial difficulties typically are dissatisfied with their sleep, which contributes to increased levels of depression, anxiety, and poor physical health. Furthermore, these stressors are interconnected and negatively affect both sleep and mental health. There is a bidirectional reinforcing relationship between sleep and mental health, where each negatively influences the other, which places the population at greater risk for downward cycles unless early intervention occurs.</p>
+
+            <h3 class="subsection-heading">2.2 Consequences of Poor Sleep</h3>
+            <p>Insufficient sleep is strongly associated with worse academic performance in college students. Sleep affects learning through attention, working memory, and the ability to regulate effort across long study periods. When students are sleep deprived, they may spend more time studying but absorb less information and make more errors. This mismatch can lead students to misinterpret poor performance as a need to study longer, reinforcing a cycle of late nights and worsening sleep patterns.</p>
+
+            <p>Longitudinal evidence supports the relationship between sleep patterns and academic outcomes. Soon and colleagues found that as sleep duration declined across the semester, students showed measurable decreases in attention and executive functioning, which are cognitive domains that directly support test performance and academic productivity (Soon et al., 2025). Curcio and colleagues also found that sleep quality, duration, and consistency explain a meaningful proportion of academic performance differences across college students, particularly when academic demands are high (Curcio, Ferrara, &amp; De Gennaro, 2006).</p>
+
+            <p>The mental health of college students is highly influenced by social stressors and sleep quality, and recognizing the connection between the two is crucial to defining the problem the campaign is trying to resolve. Using structural equation modeling research, it was determined that college students with a mental health issue were much more likely to have a detrimental effect on their quality of life than being a poor sleeper or physically inactive. Furthermore, there is a bidirectional relationship between mental health and sleep; poor sleep contributes to increased levels of anxiety, depression, and stress, but these same issues can lead to a decrease in sleep, creating a self-perpetuating cycle that is difficult to overcome. Social stressors can also be a way into this cycle; for example, students experiencing housing instability often report poor-quality sleep, which then leads to higher levels of depression, anxiety, and poor physical health in future months. Additionally, academic pressure and social pressure can have the same effect and continue to drive this cycle. More than 60% of college students today have a mental health issue, which highlights just how normal it has become for this population to experience distress. Students tend not to view their mental health symptoms as being caused by something they can control which is sleep, so campaign messaging must clearly connect these dots for students; they need to understand that addressing their sleep issues is part of their addressing their mental health and that addressing sleep issues is one of the easiest ways for them to address their mental health.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">3. Target Audience</h2>
+            <p>The target demographic for this public health campaign is the age group of 18-25, which constitutes the emerging adulthood period of development. University, a high-stress social environment for many emerging adults, presents a unique combination of academic stressors such as increased intensity, volume of academic challenges and other social stressors including housing insecurity and unstable social networks. First-generation and low-income students often face additional pressures, including limited access to resources, financial strain, and the need to balance work with academic responsibilities, which can exacerbate stress and contribute to chronic sleep deprivation. Research indicates that approximately 60% of college students report sleeping less than seven hours per night. Among those, 78% report feeling tired/sleepy on at least three days per week (Hershner &amp; Chervin, 2014). Additionally, over 60% of college students meet the diagnostic criteria for a mental health disorder. All of these data illustrate the burden of sleep deprivation faced by the college population.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">4. Campaign Dissemination Approach</h2>
+            <p>The campaign uses multiple levels of communication to reach students and encourage healthier sleep habits. Peer mentors serve as the primary channel, meeting with mentees weekly and hosting small-group workshops twice per month. Mentors receive training in three key areas: (1) recognizing signs of mental health concerns and referring students to professional resources, such as counseling or disability services, (2) offering guidance on academic planning, including building manageable course schedules and balancing work responsibilities, and (3) teaching practical skills for long-term success, such as time management, using digital calendars, and balancing academic and social demands. A central focus of this training is helping mentors discourage maladaptive behaviors like all-nighters by promoting structured planning, time blocking, and prioritization as healthier alternatives.</p>
+
+            <p>Community-level outreach targets students outside the mentorship program through posters, tabling events, and workshops. Urban campuses and high-density college towns often experience higher academic and social competition, increasing sleep disruption (NCES, 2023). These outreach activities normalize healthy sleep routines, provide low-stimulation social interaction, and offer structured support for academic planning.</p>
+
+            <p>Institutional-level strategies include collaboration with campus wellness programs, student organizations, and digital communication channels to reinforce consistent messaging. Research shows that sleep disturbances are linked to academic stress, social pressures, and reduced quality of life among college students (Hershner &amp; Chervin, 2014; Lund et al., 2010; Moussa-Chamari et al., 2024).</p>
+
+            <p>The campaign combines mentor-led sessions, workshops, and institutional support to address both behavior and environment. Mentors reinforce sleep-specific strategies weekly, while community and institutional messaging provides repeated exposure to healthier habits. This approach ensures students receive practical guidance, accountability, and social reinforcement to maintain consistent sleep schedules, improve academic outcomes, and support overall well-being.</p>
+
+            <h3 class="subsection-heading">4.1 Strengths and Limitations</h3>
+            <p>Peer mentoring and peer-support programs, similar to a “big-little” system, are widely used across colleges and have been shown to improve student well-being, stress management, and health behaviors. Nearly 46% of colleges offer peer-led support, and about 70% of students turn to peers first for help, highlighting their accessibility and influence (Healthy Minds Network, 2026; TimelyCare, 2023). Research shows that peer mentoring improves emotional well-being, social integration, and coping skills, which are closely linked to healthier sleep habits (ERIC, 2024). Additionally, peer coaching interventions have been shown to reduce stress and improve overall well-being among college students, suggesting they can indirectly support better sleep (Yan et al., 2023).</p>
+
+            <p>A major strength of a “big-little” sleep program is its relatability, as students are more likely to adopt healthy habits, such as avoiding all-nighters and maintaining routines, when guided by peers. These programs also promote accountability, are low-cost and scalable, and help build a sense of community, which further reduces stress (Healthy Minds Network, 2026; APLU, 2022). However, effectiveness can vary depending on training and structure, and many programs lack standardized evaluation methods (Duke Psychiatry, 2023). Peer support also does not replace professional care and may have inconsistent engagement. While these programs improve sleep indirectly through stress reduction, they may need to explicitly target sleep behaviors to maximize impact.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">5. Goal of Public Health Communication on Campaign</h2>
+            <p>The goal of public health communication in this campaign is to reduce sleep deprivation among college students by shifting norms and behaviors related to academic stress, time management, and social pressure. Many students already know that sleep is important, but awareness alone rarely changes behavior in a college setting where deadlines, workload, and peer culture often reward exhaustion. Public health communication in this context must focus on changing what students see as normal and realistic, especially during high-pressure academic periods.</p>
+
+            <p>A peer-led mentorship model supports this goal by placing sleep-related messaging within ongoing relationships rather than one-time exposure. Peer mentors can translate health information into practical advice that reflects campus realities, such as how to plan around exams, how to avoid last-minute work cycles, and how to manage social commitments without sacrificing sleep. By providing repeated contact and accountability, the campaign supports behavior change through reinforcement and problem-solving rather than persuasion alone.</p>
+
+            <p>The campaign’s communication approach also reflects a multi-level strategy. Interpersonal messaging occurs through weekly mentor meetings, where students can discuss stressors and receive tailored support. Community-level messaging occurs through workshops and campus recruitment activities that frame sleep as part of academic success rather than a luxury. Institutional messaging occurs through partnerships with campus wellness programs and student organizations that can reinforce consistent norms. Together, these channels increase the likelihood that students encounter the same message in multiple settings, which supports retention and increases the chance of behavior change over time.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">6. Public Health Impact</h2>
+            <p>Sleep deprivation among college students represents a significant public health concern, given its high prevalence and well-documented associations with mental health, academic performance, and long-term physical health (Williams et al., 2024). The vast majority of students are surrounded by peers who perpetuate unhealthy behaviour patterns through a culture of all-nighters, cramming, irregularity in sleep times, and other unhealthy behaviours that lead to higher incidences of anxiety, depression, and overall unhealthiness. A “big-little” peer-based intervention could help create a shift in college student behaviours, as well as the overall campus sleep culture, by encouraging students to help one another establish consistent routines, time management skills, and healthier behaviours through modelling positive behaviours. By utilising peer influence to change the definition of the “norm” among students regarding sleep deprivation as a badge of productivity and instead placing value on being rested and well-rounded, college students will be held to different expectations as they relate to sleep habits.</p>
+
+            <p>Over time, improvements to overall public health through sleep interventions will lead to positive changes in academic outcomes among students, improved mental health for all students, and enhanced social well-being among the student population. Furthermore, the downstream implications of improved sleep may also be seen at the institutional level, as chronic sleep deprivation has been linked to an increased risk of academic failure and dropping out of college (Hershner &amp; Chervin, 2014). Additionally, as chronic sleep deprivation is a known predisposing and exacerbating factor for anxiety, depression, and other chronic conditions, implementing systemic changes to student sleep behaviour via the proposed peer-to-peer intervention model may decrease the overall use of campus mental health and overall healthcare services over time, which may have considerable cost implications for both college universities and the larger public healthcare system. The low cost of the proposed intervention, combined with its potential to be scaled up, makes it a viable solution to create positive public health change for years to come, not just for the individual participant, but also for the larger campus ecological system.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">7. Conclusion</h2>
+            <p>Sleep deprivation among college students is widespread, affecting academic performance, mental health, and overall quality of life. Social, financial, and academic pressures contribute to insufficient sleep, while campus culture often normalizes it. This campaign combines peer mentorship with community and institutional support to address both individual behaviors and environmental factors. By explicitly targeting sleep within mentor training, providing repeated guidance, and fostering social reinforcement, the intervention promotes sustainable change. Improving sleep can enhance student well-being, academic success, and long-term health, demonstrating the power of targeted public health strategies in shaping behaviors and culture on college campuses.</p>
+
+            <div class="references-section">
+                <h2 class="section-heading">References</h2>
+                <ul class="references-list">
+                    <li>American College Health Association. (2023). <em>National College Health Assessment III: Undergraduate reference group executive summary Spring 2023</em>. American College Health Association.</li>
+                    <li>Curcio, G., Ferrara, M., &amp; De Gennaro, L. (2006). Sleep loss, learning capacity and academic performance. <em>Sleep Medicine Reviews</em>, 10(5), 323–337. https://doi.org/10.1016/j.smrv.2005.11.001</li>
+                    <li>Dixon, B. T., Agboola, O., Hauck, A., Argento, M., Miller, C., &amp; Vaughan, A. L. (2023). Peer Mentoring: Benefits to First-Time College Students and Their Peer Mentors. <em>Journal of Higher Education Theory and Practice</em>, 23(2). https://doi.org/10.33423/jhetp.v23i2.5816</li>
+                    <li>Hershner, S., &amp; Chervin, R. (2014). Causes and Consequences of Sleepiness among College Students. <em>Nature and Science of Sleep</em>, 6(6), 73–84. https://doi.org/10.2147/nss.s62907</li>
+                    <li>Imen Moussa-Chamari, Farooq, A., Romdhani, M., Jad Adrian Washif, Bakare, U., Helmy, M., Ramzi Al-Horani, Salamh, P., Robin, N., &amp; Hue, O. (2024). The relationship between quality of life, sleep quality, mental health, and physical activity in an international sample of college students: a structural equation modeling approach. <em>Frontiers in Public Health</em>, 12. https://doi.org/10.3389/fpubh.2024.1397924</li>
+                    <li>Jenkins, S. R., Belanger, A., Connally, M. L., Boals, A., &amp; Durón, K. M. (2013). First-Generation Undergraduate Students’ Social Support, Depression, and Life Satisfaction. <em>Journal of College Counseling</em>, 16(2), 129–142. https://doi.org/10.1002/j.2161-1882.2013.00032.x</li>
+                    <li>Pilcher, J. J., &amp; Walters, A. S. (1997). How Sleep Deprivation Affects Psychological Variables Related to College Students’ Cognitive Performance. <em>Journal of American College Health</em>, 46(3), 121–126. https://doi.org/10.1080/07448489709595597</li>
+                    <li>Soon, C. S., Chua, X. Y., Leong, R. L. F., Ong, J. L., Massar, S. A. A., Qin, S., Chong, K. H. M., Jukka-Pekka Onnela, &amp; Chee, M. W. L. (2025). A Longitudinal Study of Sleep in University Freshmen: Facilitating and Impeding Factors. <em>SLEEP</em>. https://doi.org/10.1093/sleep/zsaf156</li>
+                    <li>Wang, C., Mattingly, S., Payne, J., Lizardo, O., &amp; Hachen, D. S. (2021). The impact of social networks on sleep among a cohort of college students. <em>SSM - Population Health</em>, 16, 100937. https://doi.org/10.1016/j.ssmph.2021.100937</li>
+                    <li>Williams, C. D., Gade, S., Johnson, K., Peterson, R. E., Moreno, O., Hood, K. B., Santana, A., Vassileva, J., Dick, D. M., Amstadter, A. B., Chartier, K. G., &amp; Bravo, D. Y. (2024). The longitudinal mediating role of sleep in associations between COVID‐19 stressors predicting mental and physical health outcomes among emerging adult college students. <em>Stress and Health</em>. https://doi.org/10.1002/smi.3416</li>
+                    <li>Yan, Z., Peacock, J., Cohen, J. F. W., Kurdziel, L., Benes, S., Oh, S., &amp; Bowling, A. (2023). An 8-Week Peer Health Coaching Intervention among College Students: A Pilot Randomized Study. <em>Nutrients</em>, 15(5), 1284. https://doi.org/10.3390/nu15051284</li>
+                </ul>
+            </div>
+
+            <!-- Tags Section -->
+            <div class="post-tags">
+                <a href="#">public-health</a>
+                <a href="#">sleep-deprivation</a>
+                <a href="#">peer-mentorship</a>
+            </div>
+        </article>
+
+        <!-- Footer Navigation -->
+        <footer class="post-navigation">
+            <a href="./radiomics-transcriptomics.html" class="nav-link">Previous</a>
+            <a href="#" class="nav-link">Next</a>
+        </footer>
+    </main>
+
+</body>
+</html>

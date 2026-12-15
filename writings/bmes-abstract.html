@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrating Clinical Radiomics and Spatial Transcriptomics</title>
+    <style>
+        /* --- 1. RESET & VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #fdfbf7; 
+            --card-color: #eee8d5; 
+            --text-color: #333333;
+            --accent-color: #555555;
+            --border-subtle: rgba(85, 85, 85, 0.2);
+            --font-main: "Courier New", Courier, monospace;
+        }
+
+        /* --- 2. BODY LAYOUT --- */
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- 3. MAIN CARD CONTAINER --- */
+        .blog-card {
+            background-color: var(--card-color);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px; 
+            padding: 60px 80px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        /* --- 4. HEADER SECTION --- */
+        .post-icon {
+            font-size: 24px;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .post-header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 50px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+            flex-wrap: wrap;
+            align-items: baseline;
+            color: var(--accent-color);
+        }
+
+        .post-title {
+            color: var(--text-color);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 5. CONTENT SECTION --- */
+        .post-content {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 60px;
+            max-width: 100%; 
+            text-align: left;
+        }
+
+        .section-heading {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-top: 40px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading:first-child {
+            margin-top: 0;
+        }
+
+        .word-count {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 20px;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+        }
+
+        .story-divider {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* --- REFERENCES & ACKNOWLEDGEMENTS --- */
+        .references-list {
+            list-style: none;
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: var(--text-color);
+        }
+
+        .references-list li {
+            margin-bottom: 14px;
+            padding-left: 3.2em;
+            text-indent: -3.2em;
+            overflow-wrap: break-word;
+        }
+
+        .ref-num {
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 3.2em;
+            text-indent: 0;
+        }
+
+        .acknowledgements-box {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.88rem;
+            color: var(--accent-color);
+        }
+
+        .post-tags {
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        .post-tags a {
+            color: var(--text-color);
+            text-decoration: underline;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .post-tags a:hover {
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* --- 6. FOOTER / NAVIGATION --- */
+        .post-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 80px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        .nav-link {
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #000;
+        }
+
+        .back-link {
+            color: inherit;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-3px);
+            color: #000;
+        }
+
+        /* --- 7. RESPONSIVE (MOBILE) --- */
+        @media (max-width: 768px) {
+            .blog-card {
+                padding: 30px 20px;
+            }
+
+            .header-meta {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .post-title {
+                font-size: 1.1rem;
+            }
+
+            .post-header {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="blog-card">
+        <!-- Top Icon / Back Link -->
+        <div class="post-icon">
+            <a href="./blog.html" class="back-link" title="Back to Blog">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Header -->
+        <header class="post-header">
+            <div class="header-meta">
+                <span class="post-date">Research Abstract</span>
+                <span>Radiomics &amp; Spatial Transcriptomics</span>
+            </div>
+            <h1 class="post-title">Integrating Clinical Radiomics and Spatial Transcriptomics to Characterize Mammographic Density Programs in Estrogen Receptor Positive and Triple-Negative Breast Cancer</h1>
+        </header>
+
+        <!-- Main Body Text -->
+        <article class="post-content">
+            <h2 class="section-heading">Introduction</h2>
+            <p class="word-count">Word Count: 197 Words</p>
+
+            <p>Breast cancer encompasses distinct molecular subtypes, including hormone receptor-positive (ER+) tumors (~70%) and aggressive triple-negative breast cancer (TNBC, 15–20%) associated with poorer prognoses [1, 2]. Mammographic density (MD), reflecting the proportion of fibroglandular tissue relative to fat, is a major independent risk factor; women in the highest density category exhibit a 4 to 6-fold increased risk compared to those with low density [3, 4].</p>
+            
+            <p>Biologically, high MD reflects increased stroma relative to adipose tissue [5]. High-MD tissue has been linked to estrogen signaling genes such as <em>ESR1</em>, <em>IGF1</em>, and <em>CYP19A1</em> [6], whereas Low-MD tissue involves growth and cycle regulators like <em>RBL1</em> and histone H4 family genes [7]. However, prior studies relied on bulk tissue sequencing, obscuring how density-associated gene expression varies across distinct cell lineages and spatial microenvironments.</p>
+            
+            <p>We hypothesized that distinct MD-associated gene expression programs operate across spatial microenvironments independently of tumor subtype. To test this, we integrated clinical and radiomic data from the Duke-Breast-Cancer-MRI cohort [8, 9] with spatially resolved transcriptomics [10].</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">Materials &amp; Methods</h2>
+            <p class="word-count">Word Count: 227 Words</p>
+
+            <p><strong>Clinical Data Analysis:</strong> We evaluated 922 patients with invasive breast cancer collected at Duke University Hospital through Mazurowski's Lab between 1 January 2000 and 23 March 2014 who had available pre-operative MRI. A LASSO-penalized logistic regression model was constructed by integrating nine clinical, pathological, and MRI radiomic predictors (age at mammogram, tumor size, menopause status, Nottingham grade, tumor T-stage, histologic type, tumor shape, margin status, and mammographic density) to predict TNBC versus ER+ status. Hyperparameter tuning was performed using grid search with 5-fold stratified cross-validation optimizing for area under the receiver operating characteristic curve (AUC). Multiple testing correction was applied using the Benjamini-Hochberg false discovery rate procedure.</p>
+            
+            <p><strong>Spatial Transcriptomics Analysis:</strong> Utilizing five spatially-resolved transcriptomics samples (three TNBC, two ER+) from Wu et al. [10], we processed them using Scanpy [11]. Histopathological spot annotations delineated spatial tissue compartments (tumor, stroma, immune), while cell-type marker signature scores resolved cell lineages (epithelial, fibroblast, myofibroblast, endothelial, immune). High-MD (<em>ESR1, IGF1, IGFBP3, ZNF365, CYP19A1, CYP1B1, COMT, TNFSF11, SHOX2, CRISPLD2</em>) and Low-MD (<em>RBL1, HIST1H4C, HIST1H4E, HIST1H4H, HIST1H4J, HIST2H4A, HIST4H4</em>) gene signatures—derived from Sun et al. [5], Bergholtz et al. [7], Chen et al. [12], and Khorshid Shamshiri et al. [6]—were evaluated using Scanpy's <code>score_genes</code> algorithm, calculating mean signature expression relative to reference gene sets. Patient-level and spot-level analyses compared MD signature expression across subtypes, cell types, and tissue compartments.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">Results, Conclusions, and Discussions</h2>
+            <p class="word-count">Word Count: 271 Words</p>
+
+            <p>The LASSO logistic regression model achieved a 5-fold cross-validated AUC of 0.737 in predicting TNBC versus ER+ status. High Nottingham grade was the strongest positive predictor of TNBC: grade 3 (relative to grade 1 baseline; OR = 21.75, FDR q &lt; 0.001) indicated a nearly 22-fold increase in the odds of TNBC, while grade 2 (relative to grade 1 baseline; OR = 4.01, 95% CI: 1.41–11.42, FDR q = 0.086) showed a moderate positive trend. Mammographic density features were consistently retained following feature selection, with low density demonstrating an inverse association with TNBC (Odds Ratio = 0.587, FDR q = 0.681), indicating that lower density reduces the odds of TNBC relative to high density.</p>
+            
+            <p>Spatial transcriptomic analysis revealed differences between individual patients in MD signature activity. High-MD program activity trended higher in ER+ tumors compared to TNBC, though not statistically significant (p = 0.20, n = 5). Notably, several TNBC samples displayed High-MD activity on par with ER+ lesions. Spatial compartment analysis demonstrated that High-MD activity localized to stromal regions, accumulating in fibroblast and myofibroblast populations adjacent to tumor margins.</p>
+            
+            <p>By combining clinical radiomics with spatial transcriptomics, these findings support an association between macroscopic mammographic density and spatially resolved microenvironmental gene expression. While <em>ESR1</em> expression is characteristically localized to ER+ luminal epithelium [6], elevated High-MD activity in TNBC stroma demonstrates that density-associated gene expression also operates independently of classical epithelial estrogen signaling, implicating microenvironmental matrix remodeling in tissue pre-conditioning. Limitations include a small spatial transcriptomics cohort (n = 5) and missing or non-classified entries (NaN/NC categories) within retrospective clinical imaging records, underscoring the need for prospective functional validation studies.</p>
+
+            <div class="story-divider">* * *</div>
+
+            <h2 class="section-heading">References</h2>
+            <ol class="references-list">
+                <li><span class="ref-num">[1]</span>Foulkes, W. D., Smith, I. E., &amp; Reis-Filho, J. S. (2010). Triple-negative breast cancer. <em>New England Journal of Medicine</em>, 363(20), 1938-1948.</li>
+                <li><span class="ref-num">[2]</span>Bianchini, G., Balko, J. M., Mayer, I. A., Sanders, M. E., &amp; Gianni, L. (2016). Triple-negative breast cancer: challenges and opportunities of a heterogeneous disease. <em>Nature Reviews Clinical Oncology</em>, 13(11), 674-690.</li>
+                <li><span class="ref-num">[3]</span>Boyd, N. F., et al. (2007). Mammographic density and the risk and detection of breast cancer. <em>New England Journal of Medicine</em>, 356(3), 227-236.</li>
+                <li><span class="ref-num">[4]</span>McCormack, V. A., &amp; dos Santos Silva, I. (2006). Breast density and parenchymal patterns as markers of breast cancer risk: a meta-analysis. <em>Cancer Epidemiology, Biomarkers &amp; Prevention</em>, 15(6), 1159-1169.</li>
+                <li><span class="ref-num">[5]</span>Sun, X., et al. (2013). Relationship of mammographic density and gene expression: analysis of normal breast tissue surrounding breast cancer. <em>Clinical Cancer Research</em>, 19(18), 4972-4982.</li>
+                <li><span class="ref-num">[6]</span>Khorshid Shamshiri, A., Alidoust, M., Hemmati Nokandei, M., Pasdar, A., &amp; Afzaljavan, F. (2023). Genetic architecture of mammographic density as a risk factor for breast cancer: a systematic review. <em>Clinical and Translational Oncology</em>, 25(6), 1729-1747.</li>
+                <li><span class="ref-num">[7]</span>Bergholtz, H., et al. (2019). A longitudinal study of the association between mammographic density and gene expression in normal breast tissue. <em>Journal of Mammary Gland Biology and Neoplasia</em>, 24(4), 329-341.</li>
+                <li><span class="ref-num">[8]</span>Saha, A., Harowicz, M. R., Grimm, L. J., Weng, J., Cain, E. H., Kim, C. E., Ghate, S. V., Walsh, R., &amp; Mazurowski, M. A. (2021). Dynamic contrast-enhanced magnetic resonance images of breast cancer patients with tumor locations [Data set]. <em>The Cancer Imaging Archive</em>. https://doi.org/10.7937/TCIA.e3sv-re93</li>
+                <li><span class="ref-num">[9]</span>Saha, A., Harowicz, M.R., Grimm, L.J., Kim, C.E., Ghate, S.V., Walsh, R. and Mazurowski, M.A., 2018. A machine learning approach to radiogenomics of breast cancer: a study of 922 subjects and 529 DCE-MRI features. <em>British Journal of Cancer</em>, 119(4), pp.508-516.</li>
+                <li><span class="ref-num">[10]</span>Wu, S. Z., et al. (2022). Genome-wide and transcriptome-wide association studies of mammographic density phenotypes reveal novel loci. <em>Breast Cancer Research</em>, 24(1), 1-16.</li>
+                <li><span class="ref-num">[11]</span>Wolf, F. A., Angerer, P., &amp; Theis, F. J. (2018). SCANPY: large-scale single-cell gene expression data analysis. <em>Genome Biology</em>, 19(1), 15.</li>
+                <li><span class="ref-num">[12]</span>Chen, Y., et al. (2022). Genome-wide and transcriptome-wide association studies of mammographic density phenotypes reveal novel loci. <em>Breast Cancer Research</em>, 24(1), 1-16.</li>
+            </ol>
+
+            <div class="acknowledgements-box">
+                <h2 class="section-heading" style="margin-top: 0; margin-bottom: 12px;">Acknowledgements</h2>
+                <p style="margin-bottom: 0;">Thank you to Carsten Daub for graciously welcoming me into the lab this summer. Thank you to Işil Takan and Maria Areco for their mentorship on this project. Thank you to Mark Chapman and the University of San Diego as the program would not be possible without them. This material is based upon work supported by the U.S. National Science Foundation under Grant Number: 2420210.</p>
+            </div>
+
+            <!-- Tags Section -->
+            <div class="post-tags">
+                <a href="#">radiomics</a>
+                <a href="#">spatial-transcriptomics</a>
+                <a href="#">breast-cancer</a>
+            </div>
+        </article>
+
+        <!-- Footer Navigation -->
+        <footer class="post-navigation">
+            <a href="./the-anthill.html" class="nav-link">Previous</a>
+            <a href="#" class="nav-link">Next</a>
+        </footer>
+    </main>
+
+</body>
+</html>

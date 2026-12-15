@@ -29,20 +29,32 @@
       <span class="dateline-right">BOSTON, MA</span>
     </div>
 
-    <!-- SECOND HEADER: STATIONARY 3-QUESTION BAR WITH SCRAMBLETEXT CYCLING -->
+    <!-- SECOND HEADER: INTERACTIVE QUESTIONS BAR WITH HOVER/CLICK POPOVER & PAGE DOTS -->
     <nav id="questions-ribbon" class="questions-ribbon" aria-label="Design Questions I Think About">
       <span class="questions-lead">Questions I&rsquo;m Thinking About</span>
       <ul id="questions-list" class="questions-list">
-        <li><a href="should-i-use-this.html" class="question-link" data-slot="0">Should I use this or my mind?</a></li>
-        <li><a href="should-i-use-this.html" class="question-link" data-slot="1">When does AI support vs. replace autonomy?</a></li>
-        <li><a href="geospatial-redlining.html" class="question-link" data-slot="2">How do spatial boundaries encode health inequity?</a></li>
+        <li><button type="button" class="question-link" data-slot="0">How can we make technology more intelligent without making humans less autonomous?</button></li>
+        <li><button type="button" class="question-link" data-slot="1">Which design choices, such as deliberate friction and fading scaffolding, help AI support human reasoning rather than replace it?</button></li>
+        <li><button type="button" class="question-link" data-slot="2">How can technology help people and clinicians better understand health signals and detect risks while intervention is still early?</button></li>
       </ul>
       <div id="questions-cycle-dots" class="questions-cycle-dots" aria-label="Question sets"></div>
+
+      <!-- Editorial Popover Card for Hovered / Selected Question -->
+      <div id="question-popover" class="question-popover" role="region" aria-live="polite" hidden>
+        <div class="question-popover-header">
+          <span class="question-popover-kicker">Inquiry &amp; Evidence</span>
+          <button type="button" class="question-popover-close" onclick="closeQuestionPopover()" aria-label="Close question details">&times;</button>
+        </div>
+        <h3 id="question-popover-title" class="question-popover-title"></h3>
+        <p id="question-popover-answer" class="question-popover-answer"></p>
+        <div class="question-popover-links-label">Explore in Projects &rarr;</div>
+        <div id="question-popover-links" class="question-popover-links"></div>
+      </div>
     </nav>
 
     <!-- Split Front Page -->
     <main class="front-page-body">
-      <!-- LEFT HAND SIDE: Sticks at Top While Right Side Scrolls -->
+      <!-- LEFT HAND SIDE: Sticks so Entire Bio & Focus & Honors Stay Visible -->
       <section class="col-lead">
         <div class="lead-photo-frame">
           <img
@@ -59,7 +71,14 @@
 
         <!-- Links Directly Under Major: CV (PDF), Blog, Hobbies + Clickable LinkedIn, GitHub, Mail Icons -->
         <nav class="bio-links" aria-label="Primary Links">
-          <a href="#" target="_blank" rel="noreferrer" class="text-nav-link">CV (PDF)</a>
+          <a
+            href="https://drive.google.com/file/d/1yFMzP7or5B503VK8BQvxMopd7_vsoGlL/preview"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-nav-link"
+          >
+            CV (PDF)
+          </a>
           <a href="blog.html" class="text-nav-link">Blog</a>
           <a href="hobbies.html" class="text-nav-link">Hobbies</a>
           <span class="social-icon-group">
@@ -76,7 +95,7 @@
               </svg>
             </a>
             <a
-              href="https://github.com/eaduamah"
+              href="https://github.com/estheraduamah"
               target="_blank"
               rel="noreferrer"
               class="icon-link-btn"
@@ -104,21 +123,7 @@
         </nav>
 
         <p class="bio-copy">
-          I&rsquo;m Esther (she/her), a Biomedical Engineering senior at Olin College (&rsquo;27)
-          who builds at the fault line where clinical systems fail the people they&rsquo;re meant
-          to serve. Whether co-designing a wearable AI assistant with Boston older adults who dread
-          patient portals or modeling breast cancer density across radiomics and spatial
-          transcriptomics at
-          <a href="https://sites.google.com/sandiego.edu/nsf-ires-us-sweden/home" target="_blank" rel="noreferrer">Karolinska Institutet</a>,
-          I pair hard engineering with lived human evidence.
-        </p>
-
-        <p class="bio-copy">
-          I serve as a Project Manager at Olin&rsquo;s
-          <a href="https://www.olin.edu/articles/story-oliners-collaborate-local-senior-center-artificial-intelligence-ai-and-augmented" target="_blank" rel="noreferrer">Human-Centered Computing Lab</a>,
-          and previously investigated clinical trial distrust in Olin&rsquo;s Health Equity &amp; Access Lab
-          and reproductive health access as an Activist Academy Fellow at
-          <a href="https://fenwayhealth.org/" target="_blank" rel="noreferrer">Fenway Health</a>.
+          I’m Esther (she/her), a Biomedical Engineering senior at Olin College (’27) who builds at the fault line where clinical systems fail the people they’re meant to serve—from co-designing a wearable AI assistant with Boston older adults as Project Manager at Olin’s <a href="https://www.olin.edu" target="_blank" rel="noreferrer">Human-Centered Computing Lab</a> to modeling breast cancer density across radiomics and spatial transcriptomics at <a href="https://ki.se/en" target="_blank" rel="noreferrer">Karolinska Institutet</a>, alongside prior health-equity work at Olin’s Health Equity &amp; Access Lab.
         </p>
 
         <!-- Focus & Honors Box -->
@@ -130,20 +135,20 @@
         </div>
       </section>
 
-      <!-- RIGHT HAND SIDE: Flows Naturally Down Through Featured & Other Projects -->
+      <!-- RIGHT HAND SIDE: Flows Naturally Down Through Featured Projects -->
       <section class="col-right-feed" aria-label="Projects and Publications">
         <!-- Quick Publications Trigger Strip -->
         <div class="editorial-box pub-strip">
-  <div>
-    <span class="editorial-box-label">In Print</span>
-    Peer-reviewed HCI paper (ACM ASSETS &rsquo;26), conference poster (BMES), &amp; selected media features.
-  </div>
-  <button type="button" class="pub-trigger-btn" onclick="openPubModal()">
-    Publications &amp; Media
-  </button>
-</div>
+          <div>
+            <span class="editorial-box-label">In Print</span>
+            Peer-reviewed HCI paper (ACM ASSETS &rsquo;26), conference poster (BMES), &amp; selected media features.
+          </div>
+          <button type="button" class="pub-trigger-btn" onclick="openPubModal()">
+            Publications &amp; Media
+          </button>
+        </div>
 
-        <!-- SECTION 1: FEATURED PROJECTS (5) -->
+        <!-- SECTION 1: FEATURED PROJECTS (6) -->
         <div class="projects-section">
           <div class="section-divider-header">
             <h2>Featured Projects</h2>
@@ -152,56 +157,71 @@
             <a href="should-i-use-this.html" class="project-card">
               <div class="thumb-frame">
                 <img src="images/labglasses.png" alt="“Should I Use This or My Mind?”" class="img-primary" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='labglasses.png';}" />
-                <img src="images/labpic.jpg" alt="“Should I Use This or My Mind?” lab session" class="img-hover img-contain" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='labpic.jpg';}" />
+                <img src="images/labpic.jpg" alt="“Should I Use This or My Mind?” lab session" class="img-hover img-contain zoom-hover" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='labpic.jpg';}" />
               </div>
               <p class="project-kicker">Human-Computer Interaction</p>
               <h3 class="project-title">“Should I Use This or My Mind?”</h3>
-              <p class="project-summary">Synthesizing participatory design findings into a wearable multimodal interface for patient portal navigation.</p>
+              <p class="project-summary">Co-designed a wearable, multi-modal AI assistant fusing real-time audio and visual context into glanceable prompts.</p>
               <p class="project-venue">Olin HCC Lab &middot; ACM ASSETS &rsquo;26</p>
             </a>
-            
+
             <a href="geospatial-redlining.html" class="project-card">
               <div class="thumb-frame">
-                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=700&q=80" alt="Geospatial Redlining" class="img-primary" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=700&q=80" alt="Geospatial Redlining alternate view" class="img-hover" loading="lazy" />
+                <img
+                  src="images/digi.png"
+                  alt="Bridging the Digital &amp; Cardiovascular Divide in Massachusetts"
+                  class="img-primary"
+                  loading="lazy"
+                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig05_bivariate_targeting_map.png';}"
+                />
+                <img
+                  src="images/mass_county_breakdown.png"
+                  alt="Massachusetts PCA Digital Exclusion Index map"
+                  class="img-hover"
+                  loading="lazy"
+                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='figures/fig01_ma_digital_exclusion_map.png';}"
+                />
               </div>
-              <p class="project-kicker">Geospatial Health Equity</p>
-              <h3 class="project-title">Geospatial Redlining</h3>
-              <p class="project-summary">Spatial analysis overlaying 1930s HOLC redlining polygons with present-day environmental burdens and clinical access.</p>
-              <p class="project-venue">Spatial Data &amp; Health Equity</p>
+              <p class="project-kicker">Computational Health Equity</p>
+              <h3 class="project-title">Bridging the Digital &amp; Cardiovascular Divide in Massachusetts</h3>
+              <p class="project-summary">Integrated four public datasets across 1,591 census tracts to target offline community pharmacy hypertension outreach.</p>
+              <p class="project-venue">Olin Independent Research &middot; 2026</p>
             </a>
+
             <a href="justice-chamber.html" class="project-card">
-                <div class="thumb-frame">
-                    <img
-                    src="images/justicequestion.png"
-                    alt="Justice Chamber guiding question graphic"
-                    class="img-primary img-contain img-contain-sm"
-                    loading="lazy"
-                    onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='justicequestion.png';}"
-                    />
-                    <img
-                    src="images/JUSTICE CHAMBER.jpg"
-                    alt="Justice Chamber interactive museum exhibit"
-                    class="img-hover"
-                    loading="lazy"
-                    onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='JUSTICE CHAMBER.jpg';}"
-                    />
-                </div>
-                <p class="project-kicker">Human-Computer Interaction</p>
-                <h3 class="project-title">Justice Chamber</h3>
-                <p class="project-summary">Interactive museum exhibit where visitors explore moral philosophy by conversing with AI chatbots representing competing models of justice.</p>
-                <p class="project-venue">Olin HCI &middot; Fall 2025</p>
-                </a>
-                <a href="radiomics-spatial.html" class="project-card">
               <div class="thumb-frame">
-                <img src="images/testbmes.png" alt="Radiomics &amp; Spatial Transcriptomics in Breast Cancer" class="img-primary" loading="lazy" />
-                <img src="images/findcancer.jpg" alt="Radiomics &amp; Spatial Transcriptomics in Breast Cancer alternate view" class="img-hover" loading="lazy" />
+                <img
+                  src="images/justicequestion.png"
+                  alt="Justice Chamber guiding question graphic"
+                  class="img-primary img-contain img-contain-sm"
+                  loading="lazy"
+                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='justicequestion.png';}"
+                />
+                <img
+                  src="images/JUSTICE CHAMBER.jpg"
+                  alt="Justice Chamber interactive museum exhibit"
+                  class="img-hover"
+                  loading="lazy"
+                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='JUSTICE CHAMBER.jpg';}"
+                />
+              </div>
+              <p class="project-kicker">Human-Computer Interaction</p>
+              <h3 class="project-title">Justice Chamber</h3>
+              <p class="project-summary">Interactive legal deliberation and argument-structuring environment that turns case preparation into active human reasoning.</p>
+              <p class="project-venue">Olin HCI &middot; Fall 2025</p>
+            </a>
+
+            <a href="radiomics-spatial.html" class="project-card">
+              <div class="thumb-frame">
+                <img src="images/testbmes.png" alt="Integrating Clinical Radiomics &amp; Spatial Transcriptomics" class="img-primary" loading="lazy" />
+                <img src="images/findcancer.jpg" alt="Integrating Clinical Radiomics &amp; Spatial Transcriptomics alternate view" class="img-hover" loading="lazy" />
               </div>
               <p class="project-kicker">Computational Oncology</p>
-              <h3 class="project-title">Radiomics &amp; Spatial Transcriptomics in Breast Cancer</h3>
-              <p class="project-summary">Machine learning integration of mammographic density patterns across ER+ and triple-negative breast cancer.</p>
+              <h3 class="project-title">Integrating Clinical Radiomics &amp; Spatial Transcriptomics</h3>
+              <p class="project-summary">Statistical extraction and stratification pipeline across 923 breast cancer patients mapping density and biomarker subtypes.</p>
               <p class="project-venue">Karolinska Institutet &middot; BMES &rsquo;26</p>
             </a>
+
             <a href="holo-kitchen.html" class="project-card">
               <div class="thumb-frame">
                 <img src="images/holokit.png" alt="Holo-Kitchen" class="img-primary img-contain" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='holokit.png';}" />
@@ -212,21 +232,49 @@
               <p class="project-summary">Mixed-reality culinary interface anchoring hands-free spatial cues, timers, and step-by-step guidance in the kitchen.</p>
               <p class="project-venue">AR &amp; Multimodal Interaction</p>
             </a>
-            <a href="em-creations.html" class="project-card">
-              <div class="thumb-frame">
-                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="E&amp;M Creations" class="img-primary" loading="lazy" />
-                <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=700&q=80" alt="E&amp;M Creations alternate view" class="img-hover" loading="lazy" />
-              </div>
-              <p class="project-kicker">Design &amp; Creative Venture</p>
-              <h3 class="project-title">E&amp;M Creations</h3>
-              <p class="project-summary">Co-founded creative design and custom fabrication venture blending tactile craft, branding, and rapid prototyping.</p>
-              <p class="project-venue">Co-Founder &middot; Product &amp; Brand Design</p>
-            </a>
-            
+
+            <!-- Cyberflex Card -->
+          <a href="cyberflex.html" class="project-card">
+            <div class="thumb-frame">
+              <img
+                class="img-primary"
+                src="images/cyberflex.png"
+                alt="Cyberflex 3D-printed prosthetic hand controlled by surface electromyography"
+                onerror="this.style.display='none'"
+              />
+              <img
+                class="img-hover"
+                src="images/cyberflexsys.png"
+                alt="Cyberflex sEMG sensor and machine learning pipeline"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <p class="project-kicker">Assistive Hardware &amp; Biosignal ML</p>
+            <h3 class="project-title">Cyberflex: sEMG-Controlled Prosthetic Arm</h3>
+            <p class="project-summary">
+              Built a 3D-printed prosthetic arm with MyoWare sEMG sensors, Arduino, Raspberry Pi, and real-time gesture classification.
+            </p>
+            <p class="project-venue">Olin College PIE Capstone &middot; 2024</p>
+          </a>
+
+          <!-- COMMENTED OUT FOR NOW — UNCOMMENT WHEN READY TO FILL OUT
+          <a href="holo-kitchen.html" class="project-card">
+            <div class="thumb-frame">
+              <img class="img-primary" src="..." alt="E&M Creations" />
+              <img class="img-hover" src="..." alt="E&M Creations hover" />
+            </div>
+            <p class="project-kicker">Participatory Design &amp; HCI</p>
+            <h3 class="project-title">E&amp;M Creations</h3>
+            <p class="project-summary">
+              Designing tactile and collaborative classroom sanitation workflows through educator interviews and iterative prototyping.
+            </p>
+            <p class="project-venue">Olin College &middot; 2025</p>
+          </a>
+          -->
           </div>
         </div>
 
-        <!-- SECTION 2: OTHER PROJECTS (8) -->
+        <!-- SECTION 2: OTHER PROJECTS (COMMENTED OUT — PRESERVED)
         <div class="projects-section">
           <div class="section-divider-header">
             <h2>Other Projects</h2>
@@ -292,7 +340,6 @@
               <p class="project-summary">Evaluating microbial methods to degrade endocrine-disrupting parabens in personal care products.</p>
               <p class="project-venue">Wet-Lab Study</p>
             </a>
-            
             <a href="pid-robot.html" class="project-card">
               <div class="thumb-frame">
                 <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=700&q=80" alt="PID Line-Following Autonomous Robot" class="img-primary" loading="lazy" />
@@ -305,6 +352,7 @@
             </a>
           </div>
         </div>
+        -->
       </section>
     </main>
   </div>
@@ -313,154 +361,154 @@
        POP-UP: COMPACT PUBLICATIONS & CONFERENCES LIST
        ============================================================ -->
   <div id="pub-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pub-modal-title">
-  <div class="modal-sheet">
-    <button type="button" class="modal-close" onclick="closePubModal()">Close &times;</button>
-    <p class="modal-kicker">Curriculum Vitae &middot; Selected Output</p>
-    <h2 class="modal-title" id="pub-modal-title">Publications, Presentations &amp; Media</h2>
-    <p class="modal-meta">Esther Aduamah &middot; Olin College of Engineering &amp; Karolinska Institutet</p>
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" onclick="closePubModal()">Close &times;</button>
+      <p class="modal-kicker">Curriculum Vitae &middot; Selected Output</p>
+      <h2 class="modal-title" id="pub-modal-title">Publications, Presentations &amp; Media</h2>
+      <p class="modal-meta">Esther Aduamah &middot; Olin College of Engineering &amp; Karolinska Institutet</p>
 
-    <!-- 1. PAPERS -->
-    <h3 class="pub-category-heading">Papers</h3>
-    <ul class="pub-list">
-      <li class="pub-item">
-        <span class="pub-badge">Technical Paper &middot; Oct 2026</span>
-        <p class="pub-item-title"> 
+      <!-- 1. PAPERS -->
+      <h3 class="pub-category-heading">Papers</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-badge">Technical Paper &middot; Oct 2026</span>
+          <p class="pub-item-title">
+            <a href="https://dl.acm.org/doi/10.1145/3797867.3829018" target="_blank" rel="noreferrer">
+              &ldquo;Should I Use This or My Mind?&rdquo;: Designing a Wearable Multimodal Tech Assistant for Older Adults Navigating Patient Portals &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">
+            Co-Author &middot; <strong>ACM ASSETS 2026</strong> (ACM SIGACCESS Travel Scholarship Recipient)
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Newsletter Reflection &middot; Coming Soon</span>
+          <p class="pub-item-title">
+            SIGACCESS Travel Award Report
+          </p>
+          <p class="pub-item-meta">
+            Author &middot; <strong>ACM SIGACCESS Accessibility and Computing</strong> (Forthcoming!)
+          </p>
+        </li>
+      </ul>
+
+      <!-- 2. PRESENTATIONS -->
+      <h3 class="pub-category-heading">Presentations</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-badge">Conference Poster &middot; Oct 2026</span>
+          <p class="pub-item-title">
+            <a href="radiomics-spatial.html">
+              Integrating Clinical Radiomics and Spatial Transcriptomics to Characterize Mammographic Density Patterns in Estrogen Receptor Positive and Triple-Negative Breast Cancer &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">
+            Presenting Author &middot; <strong>Biomedical Engineering Society (BMES) Annual Meeting</strong>, Orlando, FL
+          </p>
+        </li>
+      </ul>
+
+      <!-- 3. SELECTED MEDIA -->
+      <h3 class="pub-category-heading">Selected Media</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-badge">Research Feature &middot; 2026</span>
+          <p class="pub-item-title">
+            <a href="https://www.olin.edu/articles/story-oliners-collaborate-local-senior-center-artificial-intelligence-ai-and-augmented" target="_blank" rel="noreferrer">
+              STORY: From Project to Publication: Oliners Put People at the Center of AI &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Olin College News &middot; ACM ASSETS &rsquo;26</p>
+          <p class="pub-item-desc">
+            Tracing how our senior-center co-design research evolved from early wearable prototypes into a peer-reviewed ACM ASSETS publication.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Research Feature &middot; Summer 2025</span>
+          <p class="pub-item-title">
+            <a href="https://sites.google.com/sandiego.edu/nsf-ires-us-sweden/home" target="_blank" rel="noreferrer">
+              STORY: International Research Experience for Students: AI and Data Science for the Understanding, Prediction and Prevention of Disease (AI-UPP) Blog &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">NSF IRES US&ndash;Sweden Program &middot; Karolinska Institutet</p>
+          <p class="pub-item-desc">
+            Highlights from my summer international research applying Python and computational data science to connect biology and computer science.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Research Feature &middot; 2025</span>
+          <p class="pub-item-title">
+            <a href="https://www.olin.edu/articles/story-oliners-collaborate-local-senior-center-artificial-intelligence-ai-and-augmented" target="_blank" rel="noreferrer">
+              STORY: Oliners Collaborate with Local Senior Center on Artificial Intelligence (AI) and Augmented Reality (AR) Innovations &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Olin College News &middot; Human-Centered Computing Lab</p>
+          <p class="pub-item-desc">
+            Feature spotlighting our lab&rsquo;s participatory co-design partnership with local older adults exploring AI and AR tools.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Campus News &middot; 2026</span>
+          <p class="pub-item-title">
+            <a href="https://www.olin.edu/articles/news-esther-aduamah-27-and-john-chandler-28-receive-2026-inspire-stem-scholarships" target="_blank" rel="noreferrer">
+              NEWS: Esther Aduamah &rsquo;27 and John Chandler &rsquo;28 Receive 2026 Inspire STEM Scholarships &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Olin College News</p>
+          <p class="pub-item-desc">
+            Recognizing STEM leadership, founding and leading Olin&rsquo;s NSBE chapter, and building community with NSBE Boston.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Admissions Video &middot; Featured Speaker</span>
+          <p class="pub-item-title">
+            <a href="https://youtu.be/BeNj0nfB_-M?si=y3nQRbM3aUo9s252" target="_blank" rel="noreferrer">
+              What Makes Olin College of Engineering Special? Students Share Their Perspectives &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Olin College of Engineering &middot; YouTube</p>
+          <p class="pub-item-desc">
+            Featured in a speaking role sharing my personal perspective on hands-on engineering education and life at Olin.
+          </p>
+        </li>
+
+        <li class="pub-item">
+          <span class="pub-badge">Student Essay &middot; First Year</span>
+          <p class="pub-item-title">
             <a href="https://www.olin.edu/blogs/heads-or-tails-choice-come-olin" target="_blank" rel="noreferrer">
-            &ldquo;Should I Use This or My Mind?&rdquo;: Designing a Wearable Multimodal Tech Assistant for Older Adults Navigating Patient Portals &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">
-          Co-Author &middot; <strong>ACM ASSETS 2026</strong> (ACM SIGACCESS Travel Scholarship Recipient)
-        </p>
-      </li>
+              NEWS: Heads or Tails: The Choice to Come to Olin! &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Olin College Admission Blog</p>
+          <p class="pub-item-desc">
+            First-year reflection sharing my college decision journey and early steps toward shaping my path as an engineer.
+          </p>
+        </li>
 
-      <li class="pub-item">
-        <span class="pub-badge">Newsletter Reflection &middot; Coming Soon</span>
-        <p class="pub-item-title">
-          SIGACCESS Travel Award Report
-        </p>
-        <p class="pub-item-meta">
-          Author &middot; <strong>ACM SIGACCESS Accessibility and Computing</strong> (Forthcoming!)
-        </p>
-      </li>
-    </ul>
-
-    <!-- 2. PRESENTATIONS -->
-    <h3 class="pub-category-heading">Presentations</h3>
-    <ul class="pub-list">
-      <li class="pub-item">
-        <span class="pub-badge">Conference Poster &middot; Oct 2026</span>
-        <p class="pub-item-title">
-            <a href="https://www.olin.edu/blogs/heads-or-tails-choice-come-olin" target="_blank" rel="noreferrer">
-            Integrating Clinical Radiomics and Spatial Transcriptomics to Characterize Mammographic Density Patterns in Estrogen Receptor Positive and Triple-Negative Breast Cancer &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">
-          Presenting Author &middot; <strong>Biomedical Engineering Society (BMES) Annual Meeting</strong>, Orlando, FL
-        </p>
-      </li>
-    </ul>
-
-    <!-- 3. SELECTED MEDIA (CHRONOLOGICAL) -->
-    <h3 class="pub-category-heading">Selected Media</h3>
-    <ul class="pub-list">
-      <li class="pub-item">
-        <span class="pub-badge">Student Essay &middot; First Year</span>
-        <p class="pub-item-title">
-          <a href="https://www.olin.edu/blogs/heads-or-tails-choice-come-olin" target="_blank" rel="noreferrer">
-            NEWS: Heads or Tails: The Choice to Come to Olin! &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Olin College Admission Blog</p>
-        <p class="pub-item-desc">
-          First-year reflection sharing my college decision journey and early steps toward shaping my path as an engineer.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Advisory Feature &middot; College Admissions</span>
-        <p class="pub-item-title">
-          <a href="https://www.commonapp.org/blog/make-most-your-college-journey-part-1" target="_blank" rel="noreferrer">
-            Common App: Make the Most of Your College Journey &mdash; Part 1 &nearr;
-          </a>
-          &nbsp;&middot;&nbsp;
-          <a href="https://www.commonapp.org/blog/make-most-your-college-journey-part-2" target="_blank" rel="noreferrer">
-            Part 2 &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Co-Author &middot; Common App Student Advisory Committee</p>
-        <p class="pub-item-desc">
-          Co-authored two student-perspective guides offering practical advice to help prospective applicants navigate the college admissions process.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Admissions Video &middot; Featured Speaker</span>
-        <p class="pub-item-title">
-          <a href="https://youtu.be/BeNj0nfB_-M?si=y3nQRbM3aUo9s252" target="_blank" rel="noreferrer">
-            What Makes Olin College of Engineering Special? Students Share Their Perspectives &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Olin College of Engineering &middot; YouTube</p>
-        <p class="pub-item-desc">
-          Featured in a speaking role sharing my personal perspective on hands-on engineering education and life at Olin.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Research Feature &middot; Summer 2025</span>
-        <p class="pub-item-title">
-          <a href="https://sites.google.com/sandiego.edu/nsf-ires-us-sweden/home" target="_blank" rel="noreferrer">
-            STORY: International Research Experience for Students: AI and Data Science for the Understanding, Prediction and Prevention of Disease (AI-UPP) Blog &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">NSF IRES US&ndash;Sweden Program &middot; Karolinska Institutet</p>
-        <p class="pub-item-desc">
-          Highlights from my summer international research applying Python and computational data science to connect biology and computer science.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Research Feature &middot; 2025</span>
-        <p class="pub-item-title">
-          <a href="https://www.olin.edu/articles/story-oliners-collaborate-local-senior-center-artificial-intelligence-ai-and-augmented" target="_blank" rel="noreferrer">
-            STORY: Oliners Collaborate with Local Senior Center on Artificial Intelligence (AI) and Augmented Reality (AR) Innovations &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Olin College News &middot; Human-Centered Computing Lab</p>
-        <p class="pub-item-desc">
-          Feature spotlighting our lab&rsquo;s participatory co-design partnership with local older adults exploring AI and AR tools.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Campus News &middot; 2026</span>
-        <p class="pub-item-title">
-          <a href="https://www.olin.edu/articles/news-esther-aduamah-27-and-john-chandler-28-receive-2026-inspire-stem-scholarships" target="_blank" rel="noreferrer">
-            NEWS: Esther Aduamah &rsquo;27 and John Chandler &rsquo;28 Receive 2026 Inspire STEM Scholarships &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Olin College News</p>
-        <p class="pub-item-desc">
-          Recognizing STEM leadership, founding and leading Olin&rsquo;s NSBE chapter, and building community with NSBE Boston.
-        </p>
-      </li>
-
-      <li class="pub-item">
-        <span class="pub-badge">Research Feature &middot; 2026</span>
-        <p class="pub-item-title">
-          <a href="https://www.olin.edu/articles/story-oliners-collaborate-local-senior-center-artificial-intelligence-ai-and-augmented" target="_blank" rel="noreferrer">
-            STORY: From Project to Publication: Oliners Put People at the Center of AI &nearr;
-          </a>
-        </p>
-        <p class="pub-item-meta">Olin College News &middot; ACM ASSETS &rsquo;26</p>
-        <p class="pub-item-desc">
-          Tracing how our senior-center co-design research evolved from early wearable prototypes into a peer-reviewed ACM ASSETS publication.
-        </p>
-      </li>
-    </ul>
+        <li class="pub-item">
+          <span class="pub-badge">Advisory Feature &middot; College Admissions</span>
+          <p class="pub-item-title">
+            <a href="https://www.commonapp.org/blog/make-most-your-college-journey-part-1" target="_blank" rel="noreferrer">
+              Common App: Make the Most of Your College Journey &mdash; Part 1 &nearr;
+            </a>
+            &nbsp;&middot;&nbsp;
+            <a href="https://www.commonapp.org/blog/make-most-your-college-journey-part-2" target="_blank" rel="noreferrer">
+              Part 2 &nearr;
+            </a>
+          </p>
+          <p class="pub-item-meta">Co-Author &middot; Common App Student Advisory Committee</p>
+          <p class="pub-item-desc">
+            Co-authored two student-perspective guides offering practical advice to help prospective applicants navigate the college admissions process.
+          </p>
+        </li>
+      </ul>
+    </div>
   </div>
-</div>
 
   <script src="site.js"></script>
 </body>
