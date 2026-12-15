@@ -709,9 +709,23 @@ body.home-page {
 
 /* Inside the Case Gallery rules */
 .case-figure img.img-contain {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: 440px;
   object-fit: contain;
-  padding: 16px;
+  padding: 14px;
   background: #efefef;
+}
+
+.case-figure img.img-fit {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
 }
 
 .project-kicker {

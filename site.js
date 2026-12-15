@@ -1,5 +1,5 @@
 /* ============================================================
-   ESTHER ADUAMAH — SHARED SITE INTERACTIONS
+   ESTHER ADUAMAH — SHARED SITE INTERACTIONS (site.js)
    ============================================================ */
 
 // 1. LIVE CLOCK & DATE (index.html & blog.html)
@@ -54,6 +54,12 @@ function copyEmail(triggerBtn) {
   }
 }
 
+// Helper to build reliable deep-links (works natively via #:~:text= AND via ?highlight= fallback)
+function buildEvidenceHref(page, chapterId, matchText) {
+  const encoded = encodeURIComponent(matchText);
+  return `${page}?highlight=${encoded}#${chapterId}:~:text=${encoded}`;
+}
+
 // 3. SECOND HEADER: SIX INTERACTIVE PORTFOLIO QUESTIONS + HOVER/CLICK POPOVER (index.html)
 const PORTFOLIO_QUESTIONS = [
   {
@@ -62,20 +68,26 @@ const PORTFOLIO_QUESTIONS = [
       "Intelligence in a tool should sharpen human judgment rather than bypass it. Designing for autonomy means surfacing context, uncertainty, and structured alternatives at the right moment so the person remains the active decision-maker.",
     links: [
       {
-        projectTitle: "A Wearable, Multi-Modal AI Assistant",
+        projectTitle: "“Should I Use This or My Mind?”",
         sectionLabel: "01 / Cognitive Scaffolding & Human Autonomy",
         sentence:
           "Instead of taking over decision-making, the wearable, multi-modal AI assistant surfaces lightweight, glanceable context from audio and visual streams, strengthening situational awareness while keeping attention and final judgment anchored with the user.",
-        href:
-          "should-i-use-this.html#:~:text=Instead%20of%20taking%20over%20decision-making%2C%20the%20wearable%2C%20multi-modal%20AI%20assistant%20surfaces%20lightweight%2C%20glanceable%20context%20from%20audio%20and%20visual%20streams%2C%20strengthening%20situational%20awareness%20while%20keeping%20attention%20and%20final%20judgment%20anchored%20with%20the%20user."
+        href: buildEvidenceHref(
+          "should-i-use-this.html",
+          "chapter-01",
+          "Instead of taking over decision-making, the wearable, multi-modal AI assistant surfaces lightweight, glanceable context from audio and visual streams, strengthening situational awareness while keeping attention and final judgment anchored with the user."
+        )
       },
       {
-        projectTitle: "Justice Chamber",
-        sectionLabel: "01 / Active Deliberation Over Automated Verdicts",
+        projectTitle: "Cyberflex: sEMG-Controlled Prosthetic Arm",
+        sectionLabel: "01 / Bridging Biosignals and Real-Time Machine Learning",
         sentence:
-          "By organizing competing case arguments and precedents into an interactive deliberation space rather than outputting a single verdict, the system preserves human reasoning and prevents passive reliance on automated summaries.",
-        href:
-          "justice-chamber.html#:~:text=By%20organizing%20competing%20case%20arguments%20and%20precedents%20into%20an%20interactive%20deliberation%20space%20rather%20than%20outputting%20a%20single%20verdict%2C%20the%20system%20preserves%20human%20reasoning%20and%20prevents%20passive%20reliance%20on%20automated%20summaries."
+          "By building an adaptable data collection and real-time gesture prediction pipeline around live sEMG signals, we enabled the software to classify natural hand gestures with high accuracy while allowing new users to calibrate the model to their own muscle anatomy.",
+        href: buildEvidenceHref(
+          "cyberflex.html",
+          "chapter-01",
+          "By building an adaptable data collection and real-time gesture prediction pipeline around live sEMG signals, we enabled the software to classify natural hand gestures with high accuracy while allowing new users to calibrate the model to their own muscle anatomy."
+        )
       }
     ]
   },
@@ -90,16 +102,22 @@ const PORTFOLIO_QUESTIONS = [
         sectionLabel: "02 / Deliberate Structural Friction",
         sentence:
           "Deliberate structural friction in the interface requires users to examine supporting evidence and counterarguments before finalizing a position, turning legal preparation into active reasoning rather than passive consumption.",
-        href:
-          "justice-chamber.html#:~:text=Deliberate%20structural%20friction%20in%20the%20interface%20requires%20users%20to%20examine%20supporting%20evidence%20and%20counterarguments%20before%20finalizing%20a%20position%2C%20turning%20legal%20preparation%20into%20active%20reasoning%20rather%20than%20passive%20consumption."
+        href: buildEvidenceHref(
+          "justice-chamber.html",
+          "chapter-02",
+          "Deliberate structural friction in the interface requires users to examine supporting evidence and counterarguments before finalizing a position, turning legal preparation into active reasoning rather than passive consumption."
+        )
       },
       {
-        projectTitle: "A Wearable, Multi-Modal AI Assistant",
+        projectTitle: "“Should I Use This or My Mind?”",
         sectionLabel: "02 / Calibrated Intervention & Fading Friction",
         sentence:
           "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch.",
-        href:
-          "should-i-use-this.html#:~:text=Calibrating%20when%20the%20wearable%20assistant%20intervenes%20versus%20when%20it%20stays%20silent%20ensures%20that%20multi-modal%20prompts%20act%20as%20timely%20scaffolding%20rather%20than%20a%20constant%20cognitive%20crutch."
+        href: buildEvidenceHref(
+          "should-i-use-this.html",
+          "chapter-02",
+          "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch."
+        )
       }
     ]
   },
@@ -111,19 +129,25 @@ const PORTFOLIO_QUESTIONS = [
     links: [
       {
         projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "01 / Defensive Data Hygiene & Cohort Stratification",
+        sectionLabel: "01 / The Clinical Challenge",
         sentence:
-          "By cleaning 18 clinical and biomarker variables across 923 breast cancer patients and stratifying cohorts by breast density and menopausal status, this pipeline isolates structural patterns in tumor markers (ER, PR, HER2, TNBC) to support earlier, data-driven risk modeling via LASSO and SVM.",
-        href:
-          "radiomics-spatial.html#:~:text=By%20cleaning%2018%20clinical%20and%20biomarker%20variables%20across%20923%20breast%20cancer%20patients%20and%20stratifying%20cohorts%20by%20breast%20density%20and%20menopausal%20status%2C%20this%20pipeline%20isolates%20structural%20patterns%20in%20tumor%20markers%20(ER%2C%20PR%2C%20HER2%2C%20TNBC)%20to%20support%20earlier%2C%20data-driven%20risk%20modeling%20via%20LASSO%20and%20SVM."
+          "Mammographic density reflects the proportion of fibroglandular tissue relative to fat, and elevated density both masks lesions on screening and independently raises cancer risk.",
+        href: buildEvidenceHref(
+          "radiomics-spatial.html",
+          "chapter-01",
+          "Mammographic density reflects the proportion of fibroglandular tissue relative to fat, and elevated density both masks lesions on screening and independently raises cancer risk."
+        )
       },
       {
-        projectTitle: "A Wearable, Multi-Modal AI Assistant",
+        projectTitle: "“Should I Use This or My Mind?”",
         sectionLabel: "03 / Real-World Multi-Modal Sensing & Constraints",
         sentence:
           "Designing a wearable, multi-modal interface prioritizes hands-free accessibility and real-world usability for people navigating dynamic, everyday environments outside a desktop screen.",
-        href:
-          "should-i-use-this.html#:~:text=Designing%20a%20wearable%2C%20multi-modal%20interface%20prioritizes%20hands-free%20accessibility%20and%20real-world%20usability%20for%20people%20navigating%20dynamic%2C%20everyday%20environments%20outside%20a%20desktop%20screen."
+        href: buildEvidenceHref(
+          "should-i-use-this.html",
+          "chapter-03",
+          "Designing a wearable, multi-modal interface prioritizes hands-free accessibility and real-world usability for people navigating dynamic, everyday environments outside a desktop screen."
+        )
       }
     ]
   },
@@ -131,23 +155,29 @@ const PORTFOLIO_QUESTIONS = [
     question:
       "How do people understand, trust, and collaborate with intelligent systems when errors carry real consequences?",
     answer:
-      "Calibrated trust requires traceability. Users should never have to take an output on faith; systems earn trust when every claim, classification, or recommendation can be audited back to concrete evidence.",
+      "Calibrated trust requires traceability. Users should never have to take an output on faith; systems earn trust when every claim, classification, or physical actuation can be audited back to concrete evidence.",
     links: [
       {
         projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "02 / Auditability & Clinical Traceability",
+        sectionLabel: "02 / Bridging Cohort-Scale Radiomics and Spatial Biology",
         sentence:
-          "Explicitly tracking cohort attrition (from 923 raw records to 157 density-classified patients) and documenting every feature encoding ensures that downstream clinical models remain transparent and verifiable by lab researchers.",
-        href:
-          "radiomics-spatial.html#:~:text=Explicitly%20tracking%20cohort%20attrition%20(from%20923%20raw%20records%20to%20157%20density-classified%20patients)%20and%20documenting%20every%20feature%20encoding%20ensures%20that%20downstream%20clinical%20models%20remain%20transparent%20and%20verifiable%20by%20lab%20researchers."
+          "On the clinical-imaging side, the LASSO model integrated nine predictors across 922 patients with five-fold stratified cross-validation and Benjamini-Hochberg FDR correction.",
+        href: buildEvidenceHref(
+          "radiomics-spatial.html",
+          "chapter-02",
+          "On the clinical-imaging side, the LASSO model integrated nine predictors across 922 patients with five-fold stratified cross-validation and Benjamini-Hochberg FDR correction."
+        )
       },
       {
-        projectTitle: "Justice Chamber",
-        sectionLabel: "03 / Source Traceability & Calibrated Trust",
+        projectTitle: "Cyberflex: sEMG-Controlled Prosthetic Arm",
+        sectionLabel: "03 / Hardware-Software Integration & Demo Day Lessons",
         sentence:
-          "Linking every synthesized point directly to its underlying source document allows users to verify accuracy in real time and calibrate their trust in the system.",
-        href:
-          "justice-chamber.html#:~:text=Linking%20every%20synthesized%20point%20directly%20to%20its%20underlying%20source%20document%20allows%20users%20to%20verify%20accuracy%20in%20real%20time%20and%20calibrate%20their%20trust%20in%20the%20system."
+          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control.",
+        href: buildEvidenceHref(
+          "cyberflex.html",
+          "chapter-03",
+          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control."
+        )
       }
     ]
   },
@@ -158,20 +188,26 @@ const PORTFOLIO_QUESTIONS = [
       "Solutions engineered in isolation fail when they ignore the realities of busy users, safety edge cases, and behavioral habits. Iterative interviewing, storyboard testing, and rapid prototyping uncover what people actually need in high-pressure environments.",
     links: [
       {
-        projectTitle: "E&M Creations",
-        sectionLabel: "03 / Designing for Constrained Classrooms & Shared Habit-Building",
+        projectTitle: "Holo-Kitchen",
+        sectionLabel: "02 / Pivoting From Surface Personas to Spatial Co-Design",
         sentence:
-          "By combining stakeholder interviews, storyboard walkthroughs, and three physical prototype pivots, we translated real classroom constraints and educator quotes into a sanitation workflow that protects toddler safety while turning cleanup into a shared learning habit.",
-        href:
-          "em-creations.html#:~:text=By%20combining%20stakeholder%20interviews%2C%20storyboard%20walkthroughs%2C%20and%20three%20physical%20prototype%20pivots%2C%20we%20translated%20real%20classroom%20constraints%20and%20educator%20quotes%20into%20a%20sanitation%20workflow%20that%20protects%20toddler%20safety%20while%20turning%20cleanup%20into%20a%20shared%20learning%20habit."
+          "Remapping operators across attribute spectrums, 2×2 matrices, and personality traits showed that financial flexibility and physical presence in the truck mattered far more than tenure, so we reframed our archetypes around Efficient Earl and Money-Maker Mark.",
+        href: buildEvidenceHref(
+          "holo-kitchen.html",
+          "chapter-02",
+          "Remapping operators across attribute spectrums"
+        )
       },
       {
         projectTitle: "Bridging the Digital & Cardiovascular Divide in Massachusetts",
         sectionLabel: "04 / Translating Spatial Insights Into The Pharmacy Bridge",
         sentence:
           "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline.",
-        href:
-          "geospatial-redlining.html#:~:text=Because%20high-risk%20tracts%20are%20served%20by%20existing%20neighborhood%20pharmacies%20rather%20than%20empty%20pharmacy%20deserts%2C%20I%20designed%20The%20Pharmacy%20Bridge%20to%20place%20automation%20behind%20the%20pharmacy%20counter%20while%20keeping%20patient%20interaction%20human-centered%20and%20offline."
+        href: buildEvidenceHref(
+          "geospatial-redlining.html",
+          "chapter-04",
+          "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline."
+        )
       }
     ]
   },
@@ -186,16 +222,22 @@ const PORTFOLIO_QUESTIONS = [
         sectionLabel: "03 / Uncovering Age Confounding and Priority Pharmacy Clusters",
         sentence:
           "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold to R2 = 0.573, revealing that each +1 SD increase in digital exclusion is independently associated with +1.10 percentage points higher blood pressure medication prevalence (95% CI: +0.48 to +1.73, p = 0.001), an effect that remained positive and statistically robust even when comparing tracts within the same county (Model 3 R2 = 0.592).",
-        href:
-          "geospatial-redlining.html#:~:text=Controlling%20for%20age%20and%20socioeconomic%20covariates%20increased%20model%20explanatory%20power%20more%20than%20eighty-fold"
+        href: buildEvidenceHref(
+          "geospatial-redlining.html",
+          "chapter-03",
+          "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold"
+        )
       },
       {
         projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "01 / Defensive Data Hygiene & Cohort Stratification",
+        sectionLabel: "03 / Key Findings: Subtype Prediction and Stromal Enrichment",
         sentence:
-          "By cleaning 18 clinical and biomarker variables across 923 breast cancer patients and stratifying cohorts by breast density and menopausal status, this pipeline isolates structural patterns in tumor markers (ER, PR, HER2, TNBC) to support earlier, data-driven risk modeling via LASSO and SVM.",
-        href:
-          "radiomics-spatial.html#:~:text=By%20cleaning%2018%20clinical%20and%20biomarker%20variables%20across%20923%20breast%20cancer%20patients%20and%20stratifying%20cohorts%20by%20breast%20density%20and%20menopausal%20status%2C%20this%20pipeline%20isolates%20structural%20patterns%20in%20tumor%20markers%20(ER%2C%20PR%2C%20HER2%2C%20TNBC)%20to%20support%20earlier%2C%20data-driven%20risk%20modeling%20via%20LASSO%20and%20SVM."
+          "Across patient tumors, High-MD transcriptional programs localized to stromal regions and accumulated in fibroblast and myofibroblast populations adjacent to tumor margins, implicating microenvironmental matrix remodeling in tissue pre-conditioning.",
+        href: buildEvidenceHref(
+          "radiomics-spatial.html",
+          "chapter-03",
+          "Across patient tumors, High-MD transcriptional programs localized to stromal regions and accumulated in fibroblast and myofibroblast populations adjacent to tumor margins, implicating microenvironmental matrix remodeling in tissue pre-conditioning."
+        )
       }
     ]
   }
@@ -479,3 +521,53 @@ function filterBlogPosts(category, btnEl) {
     }
   });
 }
+
+// 7. DEEP-LINK TEXT FRAGMENT HIGHLIGHTER (?highlight=... & #:~:text=...)
+(function initTextFragmentHighlight() {
+  const params = new URLSearchParams(window.location.search);
+  let startText = params.get("highlight") ? params.get("highlight").trim() : "";
+
+  if (!startText) {
+    const hash = window.location.hash || "";
+    const match = hash.match(/:~:text=([^&]+)/);
+    if (match) {
+      startText = decodeURIComponent(match[1].replace(/\+/g, " ")).split(",")[0].trim();
+    }
+  }
+
+  if (!startText) return;
+
+  function highlightMatch() {
+    const containers = document.querySelectorAll(
+      ".case-narrative p, .chapter-body p, .chapter-body li, .blog-body p"
+    );
+
+    for (const el of containers) {
+      if (!el.textContent.includes(startText)) continue;
+
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const idx = node.nodeValue.indexOf(startText);
+        if (idx !== -1) {
+          const range = document.createRange();
+          range.setStart(node, idx);
+          range.setEnd(node, Math.min(node.nodeValue.length, idx + startText.length));
+          const mark = document.createElement("mark");
+          mark.className = "text-fragment-highlight";
+          range.surroundContents(mark);
+          setTimeout(() => {
+            mark.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 150);
+          return;
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", highlightMatch);
+  } else {
+    highlightMatch();
+  }
+})();
