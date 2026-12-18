@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integrating Clinical Radiomics &amp; Spatial Transcriptomics — Esther Aduamah</title>
+  <title>Integrating Clinical Radiomics &amp; Spatial Transcriptomics | Esther Aduamah</title>
   <link rel="icon" type="image/jpeg" href="funphoto.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,10 +61,9 @@
         <div class="case-meta-label">ROLE &amp; METHODS</div>
         <div class="case-meta-value">
           <ul>
-            <li>Computational Oncology Researcher</li>
-            <li>Radiomic feature extraction (PyRadiomics)</li>
+            <li>Research Assistant</li>
             <li>Spatial transcriptomics alignment &amp; clustering</li>
-            <li>Multimodal predictive modeling &amp; validation</li>
+            <li>Predictive modeling &amp; validation</li>
           </ul>
         </div>
 
@@ -74,8 +73,8 @@
         <div class="case-meta-label">OUTCOME</div>
         <div class="case-meta-value">
           <ul>
-            <li>BMES 2026 Annual Meeting Abstract</li>
-            <li>Multimodal Density Prediction Pipeline</li>
+            <li>Conference Abstract & Presentation</li>
+            <li>Mammographic Breast Density Prediction Pipeline</li>
           </ul>
         </div>
 
@@ -88,9 +87,7 @@
       </div>
 
       <div class="case-narrative">
-        <p>Women in the highest mammographic density category face a four- to six-fold increased risk of breast cancer and experience higher rates of interval cancers masked by dense tissue. High density has historically been linked to estrogen signaling, but how those programs behave in aggressive, hormone-independent triple-negative breast cancer remains poorly understood.</p>
-        <p>As an NSF IRES Research Assistant in Dr. Carsten Daub's lab at Karolinska Institutet and SciLifeLab, I designed and implemented a two-arm computational workflow. On the clinical-imaging side, I built a LASSO-penalized logistic regression model across 922 invasive breast cancer patients from the Duke Breast Cancer MRI cohort, integrating nine clinical, pathological, and MRI predictors with five-fold stratified cross-validation. In parallel, I processed five spatially resolved transcriptomics samples using Scanpy to evaluate literature-derived High-MD and Low-MD gene signatures across epithelial, fibroblast, myofibroblast, endothelial, and immune cell populations.</p>
-        <p>Findings were presented at the 2026 Biomedical Engineering Society (BMES) Annual Meeting in Orlando, Florida.</p>
+        <p>I designed and implemented a two-arm computational workflow to examine whether clinical and MRI-derived features distinguish triple-negative from ER-positive breast cancer, and whether mammographic-density-associated gene signatures differ across cell types and tissue compartments. The clinical arm used LASSO-penalized logistic regression across 922 patients with five-fold stratified cross-validation; the spatial arm processed five transcriptomics samples in Scanpy. These are separate, non-matched datasets, so the spatial results are hypothesis-generating rather than patient-level mechanistic evidence.</p>
       </div>
     </div>
 
@@ -98,7 +95,7 @@
       <section id="chapter-01" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">01 /</span>
-          <h3 class="chapter-heading">The Clinical Challenge</h3>
+          <h3 class="chapter-heading">The Clinical Problem: Density, Masking, and Subtype Risk</h3>
         </div>
         <div class="chapter-body">
           <p>Mammographic density reflects the proportion of fibroglandular tissue relative to fat, and elevated density both masks lesions on screening and independently raises cancer risk. Prior work linking density to gene expression relied on bulk tissue sequencing, which obscures how density-associated programs vary across cell lineages and spatial microenvironments. We asked whether clinical and MRI-derived radiomic features can distinguish TNBC from ER+ tumors, and how density-associated gene signatures are organized across cell types and tissue compartments.</p>
@@ -108,7 +105,7 @@
       <section id="chapter-02" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">02 /</span>
-          <h3 class="chapter-heading">Bridging Cohort-Scale Radiomics and Spatial Biology</h3>
+          <h3 class="chapter-heading">A Two-Arm Radiomics and Spatial Transcriptomics Workflow</h3>
         </div>
         <div class="chapter-body">
           <p>No single public dataset contained matched pre-operative MRI radiomics, clinical pathology, and spatial transcriptomics from the same patients, so I developed a two-arm computational strategy. On the clinical-imaging side, the LASSO model integrated nine predictors across 922 patients with five-fold stratified cross-validation and Benjamini-Hochberg FDR correction. In parallel, I processed five spatially resolved transcriptomics samples (three TNBC, two ER+) using Scanpy, evaluating High-MD and Low-MD gene signatures across tissue compartments and cell lineages.</p>
@@ -118,11 +115,11 @@
       <section id="chapter-03" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">03 /</span>
-          <h3 class="chapter-heading">Key Findings: Subtype Prediction and Stromal Enrichment</h3>
+          <h3 class="chapter-heading">Findings, Effect Sizes, and Statistical Limits</h3>
         </div>
         <div class="chapter-body">
-          <p>The LASSO model distinguished TNBC from ER+ with a five-fold cross-validated AUC of 0.737, driven primarily by Nottingham grade 3 (OR = 21.75, FDR q &lt; 0.001 relative to grade 1). Lower mammographic density was retained during feature selection with a directional inverse association with TNBC (OR = 0.587, FDR q = 0.681).</p>
-          <blockquote class="chapter-quote">"Although ESR1 expression is characteristically localized to ER+ luminal epithelium, elevated High-MD activity in TNBC stroma shows that density-associated gene expression also operates independently of classical epithelial estrogen signaling."</blockquote>
+          <p>The LASSO model distinguished TNBC from ER+ with a five-fold cross-validated AUC of 0.737, driven primarily by Nottingham grade 3 (OR = 21.75, FDR q &lt; 0.001 relative to grade 1). Lower mammographic density was retained by the model but was not statistically significant after FDR correction (OR = 0.587, q = 0.681).</p>
+          <blockquote class="chapter-quote">“Although ESR1 expression is characteristically localized to ER+ luminal epithelium, elevated High-MD activity in TNBC stroma suggests that density-associated gene expression also operates independently of classical epithelial estrogen signaling.”</blockquote>
           <p>Spatial transcriptomic analysis showed that High-MD gene activity was not restricted to ER+ tumors and appeared in several TNBC samples at levels comparable to ER+ lesions. Across patient tumors, High-MD transcriptional programs localized to stromal regions and accumulated in fibroblast and myofibroblast populations adjacent to tumor margins, implicating microenvironmental matrix remodeling in tissue pre-conditioning.</p>
         </div>
       </section>
@@ -130,7 +127,7 @@
       <section id="chapter-04" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">04 /</span>
-          <h3 class="chapter-heading">Limitations and Next Directions</h3>
+          <h3 class="chapter-heading">Limitations and What Would Make the Finding Stronger</h3>
         </div>
         <div class="chapter-body">
           <p>The spatial cohort included only five patient tumors, signatures were literature-derived, and retrospective imaging records contained missing entries, so these findings serve as hypothesis-generating evidence rather than standalone clinical biomarkers. Future work will validate these stromal programs in larger spatial cohorts and test quantitatively whether density-associated gene expression intensifies specifically along the tumor-stroma boundary. More broadly, this research informs how I want to design transparent, interpretable clinical decision tools that help clinicians and patients make sense of multimodal risk factors.</p>
@@ -149,7 +146,7 @@
 
       <figure class="case-figure">
         <img src="images/geneexpression.png" alt="LASSO predictor significance across 922 patients" class="img-fit" loading="lazy" />
-        <figcaption>Figure 2. Cross-validated LASSO logistic regression predictors distinguishing TNBC from ER+ across 922 patients (AUC = 0.737). Nottingham grade 3 was the dominant predictor; mammographic density was retained with an inverse association. My role: designed and ran the full model pipeline.</figcaption>
+        <figcaption>Figure 2. Cross-validated LASSO logistic regression predictors distinguishing TNBC from ER+ across 922 patients (AUC = 0.737). Nottingham grade 3 was the dominant predictor. Mammographic density was retained by the model but was not statistically significant after FDR correction. My role: designed and ran the full model pipeline.</figcaption>
       </figure>
 
       <figure class="case-figure">

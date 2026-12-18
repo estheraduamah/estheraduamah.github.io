@@ -1,3 +1,4 @@
+<!-- name=cyberflex.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,8 +85,8 @@
       <img
         class="case-hero-cutout"
         src="images/cyberflex-hero.png"
-        alt=""
-        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='cyberflex-hero.png';}else{this.style.display='none';}"
+        alt="Cyberflex 3D-printed prosthetic hand controlled by surface electromyography"
+        onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/cyberflex.png';}else{this.style.display='none';}"
       />
       <div class="case-hero-typography">
         <h1 class="case-hero-title">
@@ -109,32 +110,24 @@
           <ul>
             <li>Integrated Engineering Team Member</li>
             <li>Surface Electromyography (sEMG)</li>
-            <li>ML Gesture Classification</li>
-            <li>CAD &amp; 3D Printing</li>
+            <!-- <li>ML Gesture Classification</li> -->
             <li>Arduino, Raspberry Pi &amp; MyoWare</li>
           </ul>
         </div>
 
         <div class="case-meta-label">TEAM</div>
-        <div class="case-meta-value">
-          <ul>
-            <li>Esther Aduamah</li>
-            <li>Maya Adelman</li>
-            <li>Michaela Fox</li>
-            <li>Darian Jimenez</li>
-            <li>Suwanee Li</li>
-          </ul>
-        </div>
+        <div class="case-meta-value">Esther (Me), Maya, Michaela, Darian, Suwanee</div>
+
 
         <div class="case-meta-label">INSTITUTION</div>
-        <div class="case-meta-value">Principles of Integrated Engineering (PIE), Olin College</div>
+        <div class="case-meta-value">Principles of Integrated Engineering, Olin College</div>
 
         <div class="case-meta-label">OUTCOME</div>
         <div class="case-meta-value">
           <ul>
-            <li>Real-Time sEMG Gesture Pipeline</li>
+            <!-- <li>Real-Time sEMG Gesture Pipeline</li> -->
             <li>3D-Printed Prosthetic Prototype</li>
-            <li>End-to-End Calibration System</li>
+            <!-- <li>End-to-End Calibration System</li> -->
           </ul>
         </div>
 
@@ -182,7 +175,7 @@
       <section id="chapter-03" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">03 /</span>
-          <h3 class="chapter-heading">Hardware-Software Integration &amp; Demo Day Lessons</h3>
+          <h3 class="chapter-heading">Hardware-Software Integration and Demo Day Lessons</h3>
         </div>
         <div class="chapter-body">
           <p>While our real-time machine learning pipeline successfully predicted user gestures with high accuracy by Sprint 3, our full stretch goals did not perform as intended on Demo Day due to an actuation tradeoff. Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control. Because DC motors required motor shields and lacked position feedback, they could not match the repeatable precision of the servo motors used in Sprints 1 and 2.</p>
@@ -198,6 +191,39 @@
           <p>Diagnosing that failure clarified two concrete paths for future iterations: either returning to servo motors wired directly to the Arduino for simpler, repeatable positioning, or pairing DC motors with high-resolution encoders and a tuned closed-loop controller. Working across biosignal sensing, machine learning, firmware, and mechanical packaging reinforced a core principle that carries into my research today: assistive technology only succeeds when sensing, intelligence, and physical execution are engineered together around real human constraints.</p>
         </div>
       </section>
+    </div>
+
+    <div class="case-gallery-divider">
+      <h3 class="case-gallery-header">Visual Documentation &amp; Artifacts</h3>
+    </div>
+    <div class="case-gallery">
+      <figure class="case-figure">
+        <img src="images/cyberflexsys.png" alt="Cyberflex end-to-end hardware and software system architecture diagram" class="img-fit" loading="lazy" />
+        <figcaption>Figure 1. End-to-end Cyberflex system diagram connecting MyoWare sEMG sensors, Arduino acquisition, Raspberry Pi ML classification, and prosthetic joint actuation.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/syscyberflex.png" alt="Cyberflex subsystem integration and signal processing diagram" class="img-fit" loading="lazy" />
+        <figcaption>Figure 2. Subsystem architecture detailing data collection, real-time gesture inference, and electrical-mechanical integration across the arm.</figcaption>
+      </figure>
+
+      <figure class="case-figure wide">
+        <video controls playsinline style="width: 100%; border-radius: 4px;" preload="metadata">
+          <source src="images/overviewcyberflex (1).mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Figure 3. Demo Day prototype overview. While real-time sEMG gesture classification performed accurately in software, open-loop DC motors limited physical precision compared to earlier servo sprints, pointing to direct Arduino-driven servos or encoder-based closed-loop control for future iterations.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/muscleactivation.png" alt="Forearm muscle activation map and sEMG electrode placement guide" class="img-fit" loading="lazy" />
+        <figcaption>Figure 4. Forearm muscle activation and sEMG electrode placement. MyoWare sensors were aligned parallel to fibers over the muscle belly after skin prep; after an electrical issue disabled the fifth sensor (Abductor Pollicis Longus), the ML model was retrained on four sensors.</figcaption>
+      </figure>
+
+      <figure class="case-figure">
+        <img src="images/muscletwo.png" alt="Target forearm muscles used for sEMG sensor placement" class="img-fit" loading="lazy" />
+        <figcaption>Figure 5. Forearm muscle activation and sEMG electrode placement. MyoWare sensors were aligned parallel to fibers over the muscle belly after skin prep; after an electrical issue disabled the fifth sensor (Abductor Pollicis Longus), the ML model was retrained on four sensors.</figcaption>
+      </figure>
     </div>
 
     <footer class="case-more-footer">

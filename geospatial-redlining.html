@@ -1,9 +1,10 @@
+<!-- name=geospatial-redlining.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bridging the Digital &amp; Cardiovascular Divide in Massachusetts — Esther Aduamah</title>
+  <title>Bridging the Digital &amp; Cardiovascular Divide in Massachusetts | Esther Aduamah</title>
   <link rel="icon" type="image/jpeg" href="funphoto.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,7 +100,7 @@
           <span class="stagger-left">Cardiovascular Divide</span>
           <span class="stagger-right">in Massachusetts</span>
         </h1>
-        <p class="case-hero-subtitle">GEOPANDAS &amp; PCA &middot; COUNTY-CLUSTERED OLS &middot; PARTICIPATORY PHARMACY WORKFLOW DESIGN</p>
+        <p class="case-hero-subtitle">A CENSUS-TRACT SPATIAL ANALYSIS AND OFFLINE PHARMACY WORKFLOW PROPOSAL</p>
       </div>
     </div>
   </header>
@@ -112,10 +113,10 @@
         <div class="case-meta-value">2026</div>
 
         <div class="case-meta-label">MY CONTRIBUTION</div>
-        <div class="case-meta-value">Computational Health Researcher &amp; Health Systems Designer</div>
+        <div class="case-meta-value">Computational Health Researcher</div>
 
         <div class="case-meta-label">TEAM</div>
-        <div class="case-meta-value">Esther Aduamah (Solo Project)</div>
+        <div class="case-meta-value">Solo Project</div>
 
         <div class="case-meta-label">INSTITUTION</div>
         <div class="case-meta-value">Independent Research, Olin College of Engineering</div>
@@ -125,24 +126,20 @@
           <ul>
             <li>Statewide Targeting Pipeline ($n = 1,591$ Tracts)</li>
             <li>The Pharmacy Bridge Outreach Design</li>
-            <li>Policy Brief &amp; Interactive Zine</li>
           </ul>
         </div>
 
         <div class="case-meta-label">LINKS</div>
         <div class="case-meta-value">
           <ul>
-            <li><a href="https://github.com/estheraduamah/mass-medication-adherence" target="_blank" rel="noreferrer">GitHub Repository (mass-medication-adherence)</a></li>
-            <li><a href="#" target="_blank" rel="noreferrer">Final Report &amp; Slide Deck (PDF)</a></li>
-            <li><a href="#" target="_blank" rel="noreferrer">The Pharmacy Bridge Zine</a></li>
+            <li><a href="https://github.com/estheraduamah/mass-medication-adherence" target="_blank" rel="noreferrer">GitHub Repo</a></li>
           </ul>
         </div>
       </div>
 
       <div class="case-narrative">
-        <p>Integrating spatial broadband surveillance and public health data to target offline hypertension outreach in Massachusetts.</p>
-        <p>Modern hypertension care increasingly depends on patient portals, smartphone refill applications, SMS reminders, and telehealth, yet nearly half of chronic-disease patients struggle to sustain long-term medication adherence. When healthcare delivery assumes universal home broadband and device access, residents in digitally underserved neighborhoods risk falling behind on daily blood pressure therapies.</p>
-        <p>I designed and implemented a two-phase computational and health-systems design project in Python using GeoPandas, Principal Component Analysis (PCA), county-clustered ordinary least squares (OLS) regression, spatial bivariate targeting, and participatory pharmacy workflow design. In Phase 1, I integrated four public surveillance and infrastructure datasets across 1,591 Massachusetts census tracts to quantify neighborhood-level digital exclusion and pinpoint high-priority communities. In Phase 2, I translated those spatial findings into The Pharmacy Bridge, an offline-first, phone- and in-person community pharmacy outreach model engineered to support medication adherence without requiring patient Wi-Fi or smartphones.</p>
+        <p>Access to cardiovascular care should not depend on whether someone has reliable internet at home. Yet digital exclusion can make essential parts of healthcare, including accessing medication information, managing prescriptions, and maintaining refill continuity, harder to navigate. This project examines the relationship between neighborhood digital exclusion and antihypertensive medication burden across Massachusetts, with the goal of identifying communities where offline, place-based support may be especially important.</p>
+        <p>The Pharmacy Bridge translates those spatial findings into a proposed offline pharmacy workflow. It is a design proposal motivated by the analysis, not an evaluated intervention.</p>
       </div>
     </div>
 
@@ -150,20 +147,20 @@
       <section id="chapter-01" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">01 /</span>
-          <h3 class="chapter-heading">Connecting Digital Redlining and Cardiovascular Care</h3>
+          <h3 class="chapter-heading">Digital Exclusion as a Cardiovascular Access Problem</h3>
         </div>
         <div class="chapter-body">
-          <p>Across chronic cardiovascular conditions, roughly 50% of patients do not take prescribed medications consistently over the long term, driving preventable hospitalizations and approximately $290 billion in annual U.S. healthcare costs. While telehealth and portal-based interventions can improve blood pressure control in connected households, unequal broadband and computer ownership (often termed digital redlining) creates structural barriers when digital tools become the default gateway to care. Rather than designing another patient-facing mobile application, I asked where Massachusetts neighborhoods experience the sharpest overlap of digital exclusion and antihypertensive medication burden, and how local pharmacy workflows can be redesigned around equity by design.</p>
+          <p>Across chronic cardiovascular conditions, roughly 50% of patients do not take prescribed medications consistently over the long term, driving preventable hospitalizations and approximately $290 billion in annual U.S. healthcare costs. While telehealth and portal-based interventions can improve blood pressure control in connected households, unequal broadband and computer ownership (often termed digital redlining) creates structural barriers when digital tools become the default gateway to care. Rather than designing another patient-facing mobile application, I asked where Massachusetts neighborhoods experience the sharpest overlap of digital exclusion and antihypertensive medication burden, and how local pharmacy workflows could be designed to support medication access and refill continuity without requiring home internet.</p>
         </div>
       </section>
 
       <section id="chapter-02" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">02 /</span>
-          <h3 class="chapter-heading">Building a Multi-Source Spatial Targeting Pipeline</h3>
+          <h3 class="chapter-heading">Building a Census-Tract Targeting Pipeline</h3>
         </div>
         <div class="chapter-body">
-          <p>To map neighborhood-level vulnerability statewide, I built a reproducible 13-notebook Python pipeline merging four public datasets on 11-digit U.S. Census tract FIPS codes: 2024 American Community Survey (ACS) 5-Year estimates (household device ownership, broadband subscriptions, poverty, educational attainment, unemployment, renter share, and median age), FCC Broadband Data Collection availability (&lt;100/20 Mbps unserved locations), CDC PLACES antihypertensive medication prevalence (BPMED), and 1,141 geocoded pharmacies from the NPPES registry. Using Principal Component Analysis across 1,591 complete tracts, I constructed a standardized Digital Exclusion Index and evaluated its independent association with blood pressure medication burden using county-clustered ordinary least squares (OLS) regression models.</p>
+          <p>To map neighborhood-level vulnerability statewide, I integrated spatial broadband and public health data in a reproducible 13-notebook Python pipeline merging four public datasets on 11-digit U.S. Census tract FIPS codes: 2024 American Community Survey (ACS) 5-Year estimates (household device ownership, broadband subscriptions, poverty, educational attainment, unemployment, renter share, and median age), FCC Broadband Data Collection availability (&lt;100/20 Mbps unserved locations), CDC PLACES antihypertensive medication prevalence (BPMED), and 1,141 geocoded pharmacies from the NPPES registry. Using Principal Component Analysis across 1,591 complete tracts, I constructed a standardized Digital Exclusion Index and evaluated its independent association with blood pressure medication burden using county-clustered ordinary least squares (OLS) regression models.</p>
 
           <figure class="case-figure wide" style="margin-top: 18px;">
             <img
@@ -182,7 +179,7 @@
       <section id="chapter-03" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">03 /</span>
-          <h3 class="chapter-heading">Uncovering Age Confounding and Priority Pharmacy Clusters</h3>
+          <h3 class="chapter-heading">Age Confounding and Priority Pharmacy Clusters</h3>
         </div>
         <div class="chapter-body">
           <p>In unadjusted decile comparisons, digital exclusion explained less than 1% of raw variance in blood pressure medication prevalence ($R^2 = 0.007$). Older suburban tracts exhibited higher baseline medication use (+0.51 percentage points per year of median age, $p &lt; 0.001$), whereas the most digitally excluded urban tracts had substantially younger populations. Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold to $R^2 = 0.573$, revealing that each +1 SD increase in digital exclusion is independently associated with +1.10 percentage points higher blood pressure medication prevalence (95% CI: +0.48 to +1.73, $p = 0.001$), an effect that remained positive and statistically robust even when comparing tracts within the same county (Model 3 $R^2 = 0.592$).</p>
@@ -211,20 +208,30 @@
             />
             <figcaption>Figure 3. County-clustered OLS regression comparison illustrating the jump from unadjusted Model 1 ($R^2 = 0.007$) to covariate-adjusted Model 2 ($R^2 = 0.573$) and county fixed-effects Model 3 ($R^2 = 0.592$).</figcaption>
           </figure>
+
+          <figure class="case-figure wide" style="margin-top: 24px;">
+            <img
+              src="images/mass_county_breakdown.png"
+              alt="County-level breakdown of high-risk Massachusetts neighborhoods showing overlap of digital exclusion and blood pressure medication burden"
+              class="img-fit"
+              style="width: 100%;"
+              loading="lazy"
+            />
+            <figcaption>Figure 4. County-level breakdown of high-risk Massachusetts neighborhoods where elevated digital exclusion intersects with high antihypertensive medication burden, identifying priority clusters for proposed offline community pharmacy outreach.</figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="chapter-04" class="case-chapter">
         <div class="chapter-heading-col">
           <span class="chapter-num">04 /</span>
-          <h3 class="chapter-heading">Translating Spatial Insights Into The Pharmacy Bridge</h3>
+          <h3 class="chapter-heading">From Spatial Findings to a Proposed Pharmacy Bridge</h3>
         </div>
         <div class="chapter-body">
-          <p>Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline. Back-office dispensing software flags refill gaps (Proportion of Days Covered &lt; 0.80) to trigger multilingual phone and landline calls, 90-day medication synchronization, blister-pack calendars, and Community Health Worker (CHW) blood pressure and physical activity counseling, requiring zero patient Wi-Fi or portal logins. While Phase 1 relies on ecological tract-level surveillance data rather than longitudinal claims, the Phase 2 pilot framework establishes a measurable, community-co-designed blueprint for evaluating 6-month refill adherence against matched control tracts.</p>
+          <p>Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I proposed The Pharmacy Bridge as an offline pharmacy workflow designed to support medication access and refill continuity without requiring home internet. In this proposed model, back-office dispensing software flags refill gaps (Proportion of Days Covered &lt; 0.80) to trigger multilingual phone and landline calls, 90-day medication synchronization, blister-pack calendars, and Community Health Worker (CHW) blood pressure and physical activity counseling, requiring zero patient Wi-Fi or portal logins. Phase 1 relies on ecological tract-level data rather than longitudinal patient claims, and Phase 2 remains a design proposal outlining how a future community-partnered pilot could evaluate 6-month refill continuity against matched control tracts.</p>
         </div>
       </section>
     </div>
-
 
     <footer class="case-more-footer">
       <a href="should-i-use-this.html" class="case-more-btn">&larr; “Should I Use This or My Mind?”</a>

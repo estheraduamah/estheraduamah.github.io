@@ -1,5 +1,6 @@
+// name=site.js
 /* ============================================================
-   ESTHER ADUAMAH — SHARED SITE INTERACTIONS (site.js)
+   ESTHER ADUAMAH - SHARED SITE INTERACTIONS (site.js)
    ============================================================ */
 
 // 1. LIVE CLOCK & DATE (index.html & blog.html)
@@ -63,9 +64,10 @@ function buildEvidenceHref(page, chapterId, matchText) {
 // 3. SECOND HEADER: SIX INTERACTIVE PORTFOLIO QUESTIONS + HOVER/CLICK POPOVER (index.html)
 const PORTFOLIO_QUESTIONS = [
   {
-    question: "How can we make technology more intelligent without making humans less autonomous?",
+    question:
+      "How can intelligent systems help people navigate complex decisions without gradually replacing the judgment they are meant to support?",
     answer:
-      "Intelligence in a tool should sharpen human judgment rather than bypass it. Designing for autonomy means surfacing context, uncertainty, and structured alternatives at the right moment so the person remains the active decision-maker.",
+      "I am interested in the boundary between assistance and dependence. While working with older adults navigating patient portals, I saw how easily a helpful AI system could become another thing demanding attention, or quietly take over a decision. I want to understand how technology can make people more capable while keeping them informed, involved, and in control.",
     links: [
       {
         projectTitle: "“Should I Use This or My Mind?”",
@@ -79,63 +81,123 @@ const PORTFOLIO_QUESTIONS = [
         )
       },
       {
-        projectTitle: "Cyberflex: sEMG-Controlled Prosthetic Arm",
-        sectionLabel: "01 / Bridging Biosignals and Real-Time Machine Learning",
+        projectTitle: "Justice Chamber",
+        sectionLabel: "01 / Designing Deliberation Around Competing AI Perspectives",
         sentence:
-          "By building an adaptable data collection and real-time gesture prediction pipeline around live sEMG signals, we enabled the software to classify natural hand gestures with high accuracy while allowing new users to calibrate the model to their own muscle anatomy.",
+          "Rather than collapsing the agents into a single verdict, the team organized five competing philosophical perspectives into an interactive deliberation space that is designed to keep human reasoning central and is designed to encourage examination of supporting evidence.",
         href: buildEvidenceHref(
-          "cyberflex.html",
+          "justice-chamber.html",
           "chapter-01",
-          "By building an adaptable data collection and real-time gesture prediction pipeline around live sEMG signals, we enabled the software to classify natural hand gestures with high accuracy while allowing new users to calibrate the model to their own muscle anatomy."
+          "Rather than collapsing the agents into a single verdict, the team organized five competing philosophical perspectives into an interactive deliberation space that is designed to keep human reasoning central and is designed to encourage examination of supporting evidence."
         )
       }
     ]
   },
   {
     question:
-      "Which design choices, such as deliberate friction and fading scaffolding, help AI support human reasoning rather than replace it?",
+      "How can we design technologies around the environments, routines, and everyday constraints that shape how people actually live and work?",
     answer:
-      "Frictionless AI often encourages cognitive offloading, whereas intentional structure (prompting users to weigh evidence, question assumptions, or step through reasoning) turns an assistant into a thinking partner.",
+      "Some of the most important things I have learned through design research have come from realizing that our initial assumptions about people were wrong. In Holo-Kitchen, a food truck owner could not sketch his own workspace from memory because he rarely worked inside it, which shifted our entire direction. In Massachusetts, spatial data showed that high-risk neighborhoods already had local pharmacies, pointing toward offline support instead of another app. I want to treat the context around a technology as part of the design problem itself.",
     links: [
       {
-        projectTitle: "Justice Chamber",
-        sectionLabel: "02 / Deliberate Structural Friction",
+        projectTitle: "Holo-Kitchen",
+        sectionLabel: "02 / From Surface Personas to Shared Spatial Negotiation",
         sentence:
-          "Deliberate structural friction in the interface requires users to examine supporting evidence and counterarguments before finalizing a position, turning legal preparation into active reasoning rather than passive consumption.",
+          "When we asked a seasoned, engineering-minded owner to sketch his truck’s interior workflow, he paused and asked, “Can I just send you a photo?”",
         href: buildEvidenceHref(
-          "justice-chamber.html",
+          "holo-kitchen.html",
           "chapter-02",
-          "Deliberate structural friction in the interface requires users to examine supporting evidence and counterarguments before finalizing a position, turning legal preparation into active reasoning rather than passive consumption."
+          "When we asked a seasoned, engineering-minded owner to sketch his truck’s interior workflow, he paused and asked, “Can I just send you a photo?”"
         )
       },
       {
-        projectTitle: "“Should I Use This or My Mind?”",
-        sectionLabel: "02 / Calibrated Intervention & Fading Friction",
+        projectTitle: "Bridging the Digital & Cardiovascular Divide in Massachusetts",
+        sectionLabel: "04 / From Spatial Findings to a Proposed Pharmacy Bridge",
         sentence:
-          "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch.",
+          "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I proposed The Pharmacy Bridge as an offline pharmacy workflow designed to support medication access and refill continuity without requiring home internet.",
         href: buildEvidenceHref(
-          "should-i-use-this.html",
-          "chapter-02",
-          "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch."
+          "geospatial-redlining.html",
+          "chapter-04",
+          "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I proposed The Pharmacy Bridge as an offline pharmacy workflow designed to support medication access and refill continuity without requiring home internet."
         )
       }
     ]
   },
   {
     question:
-      "How can technology help people and clinicians better understand health signals and detect risks while intervention is still early?",
+      "How can people meaningfully evaluate technical or AI-generated conclusions when the reasoning and data behind them have real limits?",
     answer:
-      "Raw clinical and imaging records hold critical patterns, but noise, missing entries, and unstratified variables often obscure early risk indicators. Rigorous feature extraction and cohort stratification turn messy medical records into interpretable signals.",
+      "I am interested in what it actually takes for someone to trust a system rather than simply accept its output. Working on Justice Chamber made me think about how interfaces shape the way people engage with competing arguments, while my oncology research showed me how important it is to be honest about statistical limits. I want to build systems that make it easier to question conclusions, inspect evidence, and form independent judgments.",
+    links: [
+      {
+        projectTitle: "Justice Chamber",
+        sectionLabel: "03 / What Usability Testing Suggested and What It Did Not",
+        sentence:
+          "These sessions pointed to promising patterns of engagement with competing arguments, but small-scale exhibit testing was not designed to prove that the interface eliminates automation bias or improves decision quality across broader settings.",
+        href: buildEvidenceHref(
+          "justice-chamber.html",
+          "chapter-03",
+          "These sessions pointed to promising patterns of engagement with competing arguments, but small-scale exhibit testing was not designed to prove that the interface eliminates automation bias or improves decision quality across broader settings."
+        )
+      },
+      {
+        projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
+        sectionLabel: "03 / Findings, Effect Sizes, and Statistical Limits",
+        sentence:
+          "Lower mammographic density was retained by the model but was not statistically significant after FDR correction (OR = 0.587, q = 0.681).",
+        href: buildEvidenceHref(
+          "radiomics-spatial.html",
+          "chapter-03",
+          "Lower mammographic density was retained by the model but was not statistically significant after FDR correction (OR = 0.587, q = 0.681)."
+        )
+      }
+    ]
+  },
+  {
+    question:
+      "What can we uncover about health and disease when we connect clinical data with biological or neighborhood-level patterns?",
+    answer:
+      "My research at Karolinska made me interested in the gap between what clinical imaging can reveal and what is happening at the cellular level. In my Massachusetts work, I asked a parallel question at the population scale: how do neighborhood broadband and socioeconomic conditions intersect with cardiovascular care? I am drawn to computational approaches that connect different scales of data while staying honest about what the numbers can and cannot prove.",
     links: [
       {
         projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "01 / The Clinical Challenge",
+        sectionLabel: "02 / A Two-Arm Radiomics and Spatial Transcriptomics Workflow",
         sentence:
-          "Mammographic density reflects the proportion of fibroglandular tissue relative to fat, and elevated density both masks lesions on screening and independently raises cancer risk.",
+          "No single public dataset contained matched pre-operative MRI radiomics, clinical pathology, and spatial transcriptomics from the same patients, so I developed a two-arm computational strategy.",
         href: buildEvidenceHref(
           "radiomics-spatial.html",
-          "chapter-01",
-          "Mammographic density reflects the proportion of fibroglandular tissue relative to fat, and elevated density both masks lesions on screening and independently raises cancer risk."
+          "chapter-02",
+          "No single public dataset contained matched pre-operative MRI radiomics, clinical pathology, and spatial transcriptomics from the same patients, so I developed a two-arm computational strategy."
+        )
+      },
+      {
+        projectTitle: "Bridging the Digital & Cardiovascular Divide in Massachusetts",
+        sectionLabel: "03 / Age Confounding and Priority Pharmacy Clusters",
+        sentence:
+          "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold to R² = 0.573, revealing that each +1 SD increase in digital exclusion is independently associated with +1.10 percentage points higher blood pressure medication prevalence.",
+        href: buildEvidenceHref(
+          "geospatial-redlining.html",
+          "chapter-03",
+          "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold"
+        )
+      }
+    ]
+  },
+  {
+    question:
+      "What happens when high-accuracy software meets the messy physical constraints of real bodies and everyday environments?",
+    answer:
+      "Building assistive hardware taught me that a strong algorithm is only half the problem. On Cyberflex, our machine learning model predicted hand gestures accurately in software, yet open-loop motors still limited how reliably the prosthetic moved on Demo Day. Across both prosthetics and wearable AI, I am interested in how sensing, intelligence, and physical execution have to be engineered together around real human constraints.",
+    links: [
+      {
+        projectTitle: "Cyberflex: sEMG-Controlled Prosthetic Arm",
+        sectionLabel: "03 / Hardware-Software Integration and Demo Day Lessons",
+        sentence:
+          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control.",
+        href: buildEvidenceHref(
+          "cyberflex.html",
+          "chapter-03",
+          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control."
         )
       },
       {
@@ -153,90 +215,30 @@ const PORTFOLIO_QUESTIONS = [
   },
   {
     question:
-      "How do people understand, trust, and collaborate with intelligent systems when errors carry real consequences?",
+      "When should an intelligent system step in, when should it stay quiet, and how can we design for that difference?",
     answer:
-      "Calibrated trust requires traceability. Users should never have to take an output on faith; systems earn trust when every claim, classification, or physical actuation can be audited back to concrete evidence.",
+      "I keep coming back to the idea that better technology does not necessarily mean more technology. In our wearable research, I became interested in when a prompt actually helps someone and when it interrupts a task they could have completed independently. I want to explore how systems can recognize uncertainty, adapt to context, and give people room to rely on their own abilities.",
     links: [
       {
-        projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "02 / Bridging Cohort-Scale Radiomics and Spatial Biology",
+        projectTitle: "“Should I Use This or My Mind?”",
+        sectionLabel: "02 / Calibrated Intervention & Fading Friction",
         sentence:
-          "On the clinical-imaging side, the LASSO model integrated nine predictors across 922 patients with five-fold stratified cross-validation and Benjamini-Hochberg FDR correction.",
+          "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch.",
         href: buildEvidenceHref(
-          "radiomics-spatial.html",
+          "should-i-use-this.html",
           "chapter-02",
-          "On the clinical-imaging side, the LASSO model integrated nine predictors across 922 patients with five-fold stratified cross-validation and Benjamini-Hochberg FDR correction."
+          "Calibrating when the wearable assistant intervenes versus when it stays silent ensures that multi-modal prompts act as timely scaffolding rather than a constant cognitive crutch."
         )
       },
       {
-        projectTitle: "Cyberflex: sEMG-Controlled Prosthetic Arm",
-        sectionLabel: "03 / Hardware-Software Integration & Demo Day Lessons",
+        projectTitle: "Justice Chamber",
+        sectionLabel: "02 / Deliberate Friction and Source Traceability",
         sentence:
-          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control.",
+          "Deliberate structural friction in the interface requires participants to examine supporting arguments and competing perspectives before finalizing a position, while linking each claim to its underlying source material so users can inspect where an argument comes from.",
         href: buildEvidenceHref(
-          "cyberflex.html",
-          "chapter-03",
-          "Switching from servo motors to open-loop DC motors revealed that high-accuracy algorithmic predictions still fail in the physical world if the underlying hardware lacks precise feedback control."
-        )
-      }
-    ]
-  },
-  {
-    question:
-      "How do we design technologies and products around real human workflows, safety constraints, and shared habit-building?",
-    answer:
-      "Solutions engineered in isolation fail when they ignore the realities of busy users, safety edge cases, and behavioral habits. Iterative interviewing, storyboard testing, and rapid prototyping uncover what people actually need in high-pressure environments.",
-    links: [
-      {
-        projectTitle: "Holo-Kitchen",
-        sectionLabel: "02 / Pivoting From Surface Personas to Spatial Co-Design",
-        sentence:
-          "Remapping operators across attribute spectrums, 2×2 matrices, and personality traits showed that financial flexibility and physical presence in the truck mattered far more than tenure, so we reframed our archetypes around Efficient Earl and Money-Maker Mark.",
-        href: buildEvidenceHref(
-          "holo-kitchen.html",
+          "justice-chamber.html",
           "chapter-02",
-          "Remapping operators across attribute spectrums"
-        )
-      },
-      {
-        projectTitle: "Bridging the Digital & Cardiovascular Divide in Massachusetts",
-        sectionLabel: "04 / Translating Spatial Insights Into The Pharmacy Bridge",
-        sentence:
-          "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline.",
-        href: buildEvidenceHref(
-          "geospatial-redlining.html",
-          "chapter-04",
-          "Because high-risk tracts are served by existing neighborhood pharmacies rather than empty pharmacy deserts, I designed The Pharmacy Bridge to place automation behind the pharmacy counter while keeping patient interaction human-centered and offline."
-        )
-      }
-    ]
-  },
-  {
-    question:
-      "How do historical systems and structural policies shape unequal outcomes today, and how can data make those patterns visible?",
-    answer:
-      "Inequities embedded in historical policies and infrastructure rarely disappear on their own. Combining historical records with spatial and quantitative analysis makes hidden structural patterns visible so communities and policymakers can address them directly.",
-    links: [
-      {
-        projectTitle: "Bridging the Digital & Cardiovascular Divide in Massachusetts",
-        sectionLabel: "03 / Uncovering Age Confounding and Priority Pharmacy Clusters",
-        sentence:
-          "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold to R2 = 0.573, revealing that each +1 SD increase in digital exclusion is independently associated with +1.10 percentage points higher blood pressure medication prevalence (95% CI: +0.48 to +1.73, p = 0.001), an effect that remained positive and statistically robust even when comparing tracts within the same county (Model 3 R2 = 0.592).",
-        href: buildEvidenceHref(
-          "geospatial-redlining.html",
-          "chapter-03",
-          "Controlling for age and socioeconomic covariates increased model explanatory power more than eighty-fold"
-        )
-      },
-      {
-        projectTitle: "Integrating Clinical Radiomics & Spatial Transcriptomics",
-        sectionLabel: "03 / Key Findings: Subtype Prediction and Stromal Enrichment",
-        sentence:
-          "Across patient tumors, High-MD transcriptional programs localized to stromal regions and accumulated in fibroblast and myofibroblast populations adjacent to tumor margins, implicating microenvironmental matrix remodeling in tissue pre-conditioning.",
-        href: buildEvidenceHref(
-          "radiomics-spatial.html",
-          "chapter-03",
-          "Across patient tumors, High-MD transcriptional programs localized to stromal regions and accumulated in fibroblast and myofibroblast populations adjacent to tumor margins, implicating microenvironmental matrix remodeling in tissue pre-conditioning."
+          "Deliberate structural friction in the interface requires participants to examine supporting arguments and competing perspectives before finalizing a position, while linking each claim to its underlying source material so users can inspect where an argument comes from."
         )
       }
     ]
